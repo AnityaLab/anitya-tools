@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SARIF 2.1.0 漏洞报告浏览器离线查看器 | AnityaLab</title>
+  <meta name="description" content="免费 100% 离线 SARIF 2.1.0 安全扫描报告查看器：支持 Semgrep / CodeQL / Trivy / sarif_audit 结果，本地拖拽解析严重等级仪表盘、规则筛选、代码路径追踪与 CSV/Markdown 导出。">
+  <link rel="canonical" href="https://anityalab.github.io/anitya-tools/sarif-viewer.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SARIF 2.1.0 Offline Security Report Viewer",
+    "url": "https://anityalab.github.io/anitya-tools/sarif-viewer.html",
+    "applicationCategory": "SecurityApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span data-zh="AnityaLab 离线工具箱" data-en="AnityaLab Offline Tools">AnityaLab 离线工具箱</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" data-zh="首页" data-en="Home">首页</a>
+        <a href="pcb-calc.html" data-zh="PCB阻抗/温升" data-en="PCB & IPC-2152">PCB阻抗/温升</a>
+        <a href="clinical-stat.html" data-zh="临床统计" data-en="Clinical Stat">临床统计</a>
+        <a href="docker-audit.html" data-zh="Docker体检" data-en="Docker Audit">Docker体检</a>
+        <a href="sarif-viewer.html" aria-current="page" data-zh="SARIF查看器" data-en="SARIF Viewer">SARIF查看器</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Toggle color theme">☾</button>
+        <button type="button" id="lang-toggle" class="ctrl-btn" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1 data-zh="SARIF 2.1.0 漏洞报告浏览器离线查看器" data-en="SARIF 2.1.0 Security Report Offline Viewer">SARIF 2.1.0 漏洞报告浏览器离线查看器</h1>
+      <p class="lead" data-zh="拖拽或粘贴 Semgrep / CodeQL / Trivy / sarif_audit 生成的 .sarif JSON，100% 本地浏览器解析，源码路径与漏洞详情零上传。" data-en="Drop or paste any SARIF 2.1.0 JSON report (Semgrep, CodeQL, Trivy, sarif_audit) for instant offline triage, rule filtering, code-flow inspection, and CSV/Markdown export.">拖拽或粘贴 Semgrep / CodeQL / Trivy / sarif_audit 生成的 .sarif JSON，100% 本地浏览器解析，源码路径与漏洞详情零上传。</p>
+    </div>
+
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div id="sarif-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload SARIF file">
+        <strong data-zh="拖拽 .sarif / .json 文件到此处，或点击选择本地文件" data-en="Drag &amp; drop a .sarif / .json file here, or click to browse">拖拽 .sarif / .json 文件到此处，或点击选择本地文件</strong>
+        <p style="margin:0.35rem 0 0;font-size:0.84rem;color:var(--muted);" data-zh="全部解析在您的浏览器内存中完成，绝不上传企业源码路径" data-en="Parsed entirely in local browser memory — zero data leaves your device">全部解析在您的浏览器内存中完成，绝不上传企业源码路径</p>
+        <input type="file" id="sarif-file-input" accept=".sarif,.json,application/json" hidden>
+      </div>
+
+      <div class="btn-row" style="margin-top:0.85rem;">
+        <button type="button" id="btn-load-sample" class="btn btn-primary btn-sm" data-zh="载入示例 SARIF 2.1.0 报告" data-en="Load Sample SARIF 2.1.0">载入示例 SARIF 2.1.0 报告</button>
+        <button type="button" id="btn-toggle-paste" class="btn btn-subtle btn-sm" data-zh="粘贴 JSON 源码" data-en="Paste Raw JSON">粘贴 JSON 源码</button>
+        <button type="button" id="btn-export-csv" class="btn btn-sm" data-zh="导出 BOM CSV" data-en="Export BOM CSV">导出 BOM CSV</button>
+        <button type="button" id="btn-export-md" class="btn btn-sm" data-zh="导出 Markdown" data-en="Export Markdown">导出 Markdown</button>
+        <span id="sarif-tool-meta" class="mono" style="margin-left:auto;color:var(--muted);"></span>
+      </div>
+
+      <div id="paste-box" hidden style="margin-top:0.85rem;">
+        <div class="field" style="margin-bottom:0.5rem;">
+          <label for="sarif-json-input" data-zh="粘贴 SARIF 2.1.0 JSON" data-en="Paste SARIF 2.1.0 JSON">粘贴 SARIF 2.1.0 JSON</label>
+          <textarea id="sarif-json-input" rows="8" spellcheck="false"></textarea>
+        </div>
+        <button type="button" id="btn-parse-paste" class="btn btn-primary btn-sm" data-zh="解析粘贴的 JSON" data-en="Parse JSON">解析粘贴的 JSON</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label" data-zh="总发现数" data-en="Total Findings">总发现数</div>
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-sub" id="kpi-filtered">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-zh="Error (高危)" data-en="Errors (High/Crit)">Error (高危)</div>
+        <div class="kpi-value" id="kpi-error" style="color:var(--danger);">0</div>
+        <div class="kpi-sub">level = error</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-zh="Warning (中危)" data-en="Warnings (Medium)">Warning (中危)</div>
+        <div class="kpi-value" id="kpi-warning" style="color:var(--warn);">0</div>
+        <div class="kpi-sub">level = warning</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-zh="Note (低危/提示)" data-en="Notes (Low/Info)">Note (低危/提示)</div>
+        <div class="kpi-value" id="kpi-note" style="color:var(--accent);">0</div>
+        <div class="kpi-sub">level = note</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:0.85rem;">
+        <div class="field" style="margin-bottom:0;">
+          <label for="filter-sev" data-zh="严重等级筛选" data-en="Severity Filter">严重等级筛选</label>
+          <select id="filter-sev">
+            <option value="all">All Levels (全部)</option>
+            <option value="error">Error (高危)</option>
+            <option value="warning">Warning (中危)</option>
+            <option value="note">Note (提示)</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="filter-rule" data-zh="规则 ID 筛选" data-en="Rule ID Filter">规则 ID 筛选</label>
+          <select id="filter-rule">
+            <option value="all">All Rules (全部规则)</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="filter-query" data-zh="关键词搜索（文件/消息）" data-en="Search (File / Message)">关键词搜索（文件/消息）</label>
+          <input type="text" id="filter-query" placeholder="auth.py / SQL / CWE...">
+        </div>
+      </div>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="SARIF findings table">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-zh="等级" data-en="Level">等级</th>
+              <th data-zh="规则 ID" data-en="Rule ID">规则 ID</th>
+              <th data-zh="文件与行号" data-en="Location">文件与行号</th>
+              <th data-zh="漏洞说明 &amp; 代码流" data-en="Message &amp; Code Flow">漏洞说明 &amp; 代码流</th>
+            </tr>
+          </thead>
+          <tbody id="sarif-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="cta-banner">
+      <div>
+        <h3 data-zh="需要 CI/CD 自动门禁、SARIF 跨扫描器去重聚合与 PDF/HTML 合规审计报告？" data-en="Need CI/CD Security Gates, Multi-Scanner SARIF Deduplication &amp; Compliance Reports?">需要 CI/CD 自动门禁、SARIF 跨扫描器去重聚合与 PDF/HTML 合规审计报告？</h3>
+        <p data-zh="查看 AnityaLab 开源项目 sarif_audit（统一聚合 Semgrep/Bandit/Gitleaks SARIF 并执行基线门禁），或访问面包多小店获取完整工程安全工具集。" data-en="Check out AnityaLab/sarif_audit on GitHub for multi-scanner SARIF deduplication and CI gating, or explore AnityaLab's security toolkits.">查看 AnityaLab 开源项目 sarif_audit（统一聚合 Semgrep/Bandit/Gitleaks SARIF 并执行基线门禁），或访问面包多小店获取完整工程安全工具集。</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/AnityaLab/sarif_audit" target="_blank" rel="noopener noreferrer">AnityaLab/sarif_audit</a>
+        <a class="btn" href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多工具小店" data-en="AnityaLab Store">面包多工具小店</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-zh="© 2026 无常 / AnityaLab · 100% 本地浏览器解析 SARIF 2.1.0" data-en="© 2026 AnityaLab (无常) · 100% Offline SARIF 2.1.0 Viewer">© 2026 无常 / AnityaLab · 100% 本地浏览器解析 SARIF 2.1.0</div>
+      <div class="footer-links">
+        <a href="index.html" data-zh="返回工具箱首页" data-en="All Tools">返回工具箱首页</a>
+        <a href="https://github.com/AnityaLab/sarif_audit" target="_blank" rel="noopener noreferrer">sarif_audit</a>
+        <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多" data-en="Store">面包多</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/sarif-viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AnityaLab 工程与科研离线工具箱 | PCB阻抗 · 临床统计 · Docker体检 · SARIF查看器</title>
+  <meta name="description" content="无常 / AnityaLab 打造的 100% 浏览器本地离线工程计算器合集：PCB差分阻抗与IPC-2152载流温升计算器、临床医学样本量与四格表卡方/Fisher/OR计算器、Docker Compose 安全配置体检器、SARIF 2.1.0 离线查看器。">
+  <meta property="og:title" content="AnityaLab 工程与科研离线工具箱 — 零后端 · 隐私安全">
+  <meta property="og:description" content="4 款免费专业浏览器离线工具：PCB阻抗/IPC-2152、临床统计速算、Docker Compose 安全审计、SARIF 2.1.0 报告查看器。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anityalab.github.io/anitya-tools/">
+  <link rel="canonical" href="https://anityalab.github.io/anitya-tools/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AnityaLab Free Engineering & Research Offline Toolkit",
+    "url": "https://anityalab.github.io/anitya-tools/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "author": {
+      "@type": "Organization",
+      "name": "AnityaLab (无常)",
+      "url": "https://anitya.fun"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span data-zh="AnityaLab 离线工具箱" data-en="AnityaLab Offline Tools">AnityaLab 离线工具箱</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" aria-current="page" data-zh="首页" data-en="Home">首页</a>
+        <a href="pcb-calc.html" data-zh="PCB阻抗/温升" data-en="PCB & IPC-2152">PCB阻抗/温升</a>
+        <a href="clinical-stat.html" data-zh="临床统计" data-en="Clinical Stat">临床统计</a>
+        <a href="docker-audit.html" data-zh="Docker体检" data-en="Docker Audit">Docker体检</a>
+        <a href="sarif-viewer.html" data-zh="SARIF查看器" data-en="SARIF Viewer">SARIF查看器</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Toggle color theme">☾</button>
+        <button type="button" id="lang-toggle" class="ctrl-btn" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow" data-zh="100% 浏览器本地计算 · 零数据上传 · 永久免费" data-en="100% Browser Client-Side · Zero Uploads · Free Forever">100% 浏览器本地计算 · 零数据上传 · 永久免费</span>
+      <h1 data-zh="四合一硬核工程与科研离线计算工具箱" data-en="4-in-1 Offline Engineering & Research Web Toolkit">四合一硬核工程与科研离线计算工具箱</h1>
+      <p class="lead" data-zh="由无常 / AnityaLab 打造。专为硬件工程师、临床科研人员、私有化部署运维与安全研发设计——所有公式求解、YAML 静态体检与 SARIF 报告解析均在本地浏览器瞬间完成，敏感图纸、病历统计与配置文件绝不离开你的设备。" data-en="Built by AnityaLab (无常) for hardware engineers, clinical researchers, DevOps teams, and AppSec engineers. Every formula solver, Compose security audit, and SARIF parser executes 100% locally in your browser with zero backend servers.">由无常 / AnityaLab 打造。专为硬件工程师、临床科研人员、私有化部署运维与安全研发设计——所有公式求解、YAML 静态体检与 SARIF 报告解析均在本地浏览器瞬间完成，敏感图纸、病历统计与配置文件绝不离开你的设备。</p>
+    </section>
+
+    <section class="tool-grid" aria-label="Available tools">
+      <article class="card tool-card">
+        <span class="tool-tag" data-zh="硬件 / PCB 工程" data-en="Hardware / PCB">硬件 / PCB 工程</span>
+        <h2 data-zh="1. PCB 差分阻抗 & IPC-2152 载流温升计算器" data-en="1. PCB Differential Impedance & IPC-2152 Current Solver">1. PCB 差分阻抗 & IPC-2152 载流温升计算器</h2>
+        <p data-zh="内置完整 Hammerstad-Jensen 微带线 / 带状线单端与边沿耦合差分阻抗求解器，以及 IPC-2152 内外层载流温升与线宽/压降计算，附实时叠层截面图。" data-en="Hammerstad-Jensen microstrip & stripline single-ended/differential impedance solver plus IPC-2152 trace width, current capacity, resistance, and voltage drop calculator.">内置完整 Hammerstad-Jensen 微带线 / 带状线单端与边沿耦合差分阻抗求解器，以及 IPC-2152 内外层载流温升与线宽/压降计算，附实时叠层截面图。</p>
+        <div class="tool-card-foot">
+          <span class="badge-privacy" data-zh="● 实时求解" data-en="● Instant Solver">● 实时求解</span>
+          <a href="pcb-calc.html" data-zh="立即使用 →" data-en="Open Tool →">立即使用 →</a>
+        </div>
+      </article>
+
+      <article class="card tool-card">
+        <span class="tool-tag" data-zh="临床医学 / SCI 统计" data-en="Clinical Biostatistics">临床医学 / SCI 统计</span>
+        <h2 data-zh="2. 临床医学统计速算器（样本量 + 四格表卡方/Fisher/OR）" data-en="2. Clinical Biostatistics Calculator (Sample Size + 2×2 Table)">2. 临床医学统计速算器（样本量 + 四格表卡方/Fisher/OR）</h2>
+        <p data-zh="支持两组率 / 两组均数样本量估算（含脱落率与分配比），以及 2×2 四格表 Pearson 卡方、Yates 校正、精确双侧 Fisher 检验、OR/RR 及 95% CI 与敏感度/特异度。" data-en="Two-proportion & two-mean sample size estimation (alpha, power, dropout) plus 2×2 contingency table Pearson Chi-square, Yates correction, exact two-sided Fisher's test, OR/RR & 95% CI.">支持两组率 / 两组均数样本量估算（含脱落率与分配比），以及 2×2 四格表 Pearson 卡方、Yates 校正、精确双侧 Fisher 检验、OR/RR 及 95% CI 与敏感度/特异度。</p>
+        <div class="tool-card-foot">
+          <span class="badge-privacy" data-zh="● 精确 Fisher" data-en="● Exact Fisher">● 精确 Fisher</span>
+          <a href="clinical-stat.html" data-zh="立即使用 →" data-en="Open Tool →">立即使用 →</a>
+        </div>
+      </article>
+
+      <article class="card tool-card">
+        <span class="tool-tag" data-zh="私有化部署 / DevSecOps" data-en="Self-Hosted / DevSecOps">私有化部署 / DevSecOps</span>
+        <h2 data-zh="3. Docker Compose 私有化安全配置体检器" data-en="3. Docker Compose Security Configuration Auditor">3. Docker Compose 私有化安全配置体检器</h2>
+        <p data-zh="粘贴任意 docker-compose.yml 即刻本地扫描：检测暴露公网 0.0.0.0 的数据库/Redis 端口、弱口令与硬编码密钥、特权容器、缺少 internal 网络隔离与内存限制，并输出修复片段。" data-en="Paste any docker-compose.yml for instant local static auditing: flags 0.0.0.0 exposed DB/Redis ports, hardcoded secrets, privileged containers, missing internal network isolation, and missing memory limits.">粘贴任意 docker-compose.yml 即刻本地扫描：检测暴露公网 0.0.0.0 的数据库/Redis 端口、弱口令与硬编码密钥、特权容器、缺少 internal 网络隔离与内存限制，并输出修复片段。</p>
+        <div class="tool-card-foot">
+          <span class="badge-privacy" data-zh="● 零配置泄露" data-en="● Zero Secret Upload">● 零配置泄露</span>
+          <a href="docker-audit.html" data-zh="立即使用 →" data-en="Open Tool →">立即使用 →</a>
+        </div>
+      </article>
+
+      <article class="card tool-card">
+        <span class="tool-tag" data-zh="代码安全 / SAST" data-en="AppSec / SAST">代码安全 / SAST</span>
+        <h2 data-zh="4. SARIF 2.1.0 漏洞报告浏览器离线查看器" data-en="4. SARIF 2.1.0 Security Report Offline Viewer">4. SARIF 2.1.0 漏洞报告浏览器离线查看器</h2>
+        <p data-zh="拖拽或粘贴 Semgrep / CodeQL / Trivy 等工具导出的 .sarif 文件，秒级生成严重等级仪表盘、规则筛选、文件路径/行号/代码流追踪表，支持一键导出 BOM CSV 与 Markdown。" data-en="Drag-and-drop any .sarif report (Semgrep, CodeQL, Trivy, sarif_audit) for instant severity summary, rule filtering, file/line & code-flow inspection, and 1-click CSV/Markdown export.">拖拽或粘贴 Semgrep / CodeQL / Trivy 等工具导出的 .sarif 文件，秒级生成严重等级仪表盘、规则筛选、文件路径/行号/代码流追踪表，支持一键导出 BOM CSV 与 Markdown。</p>
+        <div class="tool-card-foot">
+          <span class="badge-privacy" data-zh="● 支持大文件离线" data-en="● Offline Parsing">● 支持大文件离线</span>
+          <a href="sarif-viewer.html" data-zh="立即使用 →" data-en="Open Tool →">立即使用 →</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="cta-banner" aria-label="AnityaLab ecosystem">
+      <div>
+        <h3 data-zh="需要生产级自动化脚本包、企业级部署模板或定制工程工具？" data-en="Need Production Automation Kits, Enterprise Self-Hosted Stacks, or Custom Tools?">需要生产级自动化脚本包、企业级部署模板或定制工程工具？</h3>
+        <p data-zh="访问无常 / AnityaLab 官方主站、开源工具仓库与面包多小店，获取临床 SCI 科研脚本包、Dify+n8n 企业级私有化安全部署包与 TableCleaner Pro 离线浏览器扩展。" data-en="Explore AnityaLab's open-source tools on GitHub and ready-to-deploy engineering kits on Mianbaoduo, including Clinical SCI script packs, Dify+n8n Enterprise Kits, and TableCleaner Pro.">访问无常 / AnityaLab 官方主站、开源工具仓库与面包多小店，获取临床 SCI 科研脚本包、Dify+n8n 企业级私有化安全部署包与 TableCleaner Pro 离线浏览器扩展。</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多工具小店" data-en="AnityaLab Store">面包多工具小店</a>
+        <a class="btn" href="https://github.com/AnityaLab" target="_blank" rel="noopener noreferrer">GitHub · AnityaLab</a>
+        <a class="btn" href="https://anitya.fun" target="_blank" rel="noopener noreferrer" data-zh="主站 anitya.fun" data-en="anitya.fun">主站 anitya.fun</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-zh="© 2026 无常 / AnityaLab · 所有工具 100% 本地浏览器离线运行" data-en="© 2026 AnityaLab (无常) · 100% Offline Client-Side Execution">© 2026 无常 / AnityaLab · 所有工具 100% 本地浏览器离线运行</div>
+      <div class="footer-links">
+        <a href="https://anitya.fun" target="_blank" rel="noopener noreferrer">anitya.fun</a>
+        <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多小店" data-en="Store">面包多小店</a>
+        <a href="https://github.com/AnityaLab" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/common.js"></script>
+</body>
+</html>

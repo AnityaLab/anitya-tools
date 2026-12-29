@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>临床医学统计速算器（样本量 + 2×2 四格表卡方/Fisher/OR）| AnityaLab</title>
+  <meta name="description" content="免费离线临床医学与 SCI 科研统计速算器：两组率与两组均数样本量计算（α/检验效能/脱落率）、2×2 四格表 Pearson 卡方、Yates 校正、精确双侧 Fisher 检验、OR/RR 及 95% 置信区间。">
+  <link rel="canonical" href="https://anityalab.github.io/anitya-tools/clinical-stat.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Clinical Biostatistics Calculator — Sample Size & 2x2 Chi-Square / Fisher / OR",
+    "url": "https://anityalab.github.io/anitya-tools/clinical-stat.html",
+    "applicationCategory": "HealthApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span data-zh="AnityaLab 离线工具箱" data-en="AnityaLab Offline Tools">AnityaLab 离线工具箱</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" data-zh="首页" data-en="Home">首页</a>
+        <a href="pcb-calc.html" data-zh="PCB阻抗/温升" data-en="PCB & IPC-2152">PCB阻抗/温升</a>
+        <a href="clinical-stat.html" aria-current="page" data-zh="临床统计" data-en="Clinical Stat">临床统计</a>
+        <a href="docker-audit.html" data-zh="Docker体检" data-en="Docker Audit">Docker体检</a>
+        <a href="sarif-viewer.html" data-zh="SARIF查看器" data-en="SARIF Viewer">SARIF查看器</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Toggle color theme">☾</button>
+        <button type="button" id="lang-toggle" class="ctrl-btn" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1 data-zh="临床医学统计速算器（样本量 + 2×2 四格表卡方/Fisher/OR）" data-en="Clinical Biostatistics Calculator (Sample Size + 2×2 Table)">临床医学统计速算器（样本量 + 2×2 四格表卡方/Fisher/OR）</h1>
+      <p class="lead" data-zh="专为临床课题设计、伦理标书与 SCI 论文审稿修回打造——所有统计运算均在本地浏览器完成，零病例数据上传。" data-en="Designed for clinical trial planning, IRB protocols, and SCI manuscript revisions. 100% browser client-side — zero patient data leaves your device.">专为临床课题设计、伦理标书与 SCI 论文审稿修回打造——所有统计运算均在本地浏览器完成，零病例数据上传。</p>
+    </div>
+
+    <div class="tablist" role="tablist" aria-label="Clinical statistics calculators">
+      <button type="button" role="tab" id="tab-2x2" aria-selected="true" data-panel="panel-2x2" data-zh="2×2 四格表（卡方 / 精确 Fisher / OR）" data-en="2×2 Table (Chi-Sq / Fisher / OR)">2×2 四格表（卡方 / 精确 Fisher / OR）</button>
+      <button type="button" role="tab" id="tab-ss" aria-selected="false" data-panel="panel-ss" data-zh="临床样本量估算（两率 / 两均数）" data-en="Sample Size (2-Prop / 2-Mean)">临床样本量估算（两率 / 两均数）</button>
+    </div>
+
+    <!-- Panel 1: 2x2 Contingency Table -->
+    <section id="panel-2x2" role="tabpanel" aria-labelledby="tab-2x2">
+      <div class="workspace">
+        <div class="card">
+          <h2 style="margin:0 0 0.75rem;font-size:1.05rem;" data-zh="输入 2×2 列联表频数" data-en="Enter 2×2 Contingency Counts">输入 2×2 列联表频数</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cell-a" data-zh="a（暴露/治疗组 · 发生事件）" data-en="a (Exposed/Treat · Event +)">a（暴露/治疗组 · 发生事件）</label>
+              <input type="number" id="cell-a" min="0" step="1" value="32">
+            </div>
+            <div class="field">
+              <label for="cell-b" data-zh="b（暴露/治疗组 · 未发生）" data-en="b (Exposed/Treat · Event -)">b（暴露/治疗组 · 未发生）</label>
+              <input type="number" id="cell-b" min="0" step="1" value="18">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cell-c" data-zh="c（对照组 · 发生事件）" data-en="c (Control · Event +)">c（对照组 · 发生事件）</label>
+              <input type="number" id="cell-c" min="0" step="1" value="15">
+            </div>
+            <div class="field">
+              <label for="cell-d" data-zh="d（对照组 · 未发生）" data-en="d (Control · Event -)">d（对照组 · 未发生）</label>
+              <input type="number" id="cell-d" min="0" step="1" value="35">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-subtle btn-sm" id="preset-rct" data-zh="标准 RCT 示例" data-en="RCT Example">标准 RCT 示例</button>
+            <button type="button" class="btn btn-subtle btn-sm" id="preset-small" data-zh="小样本 Fisher 示例" data-en="Small-Sample Fisher">小样本 Fisher 示例</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label" data-zh="Pearson 卡方 χ² (p 值)" data-en="Pearson Chi-Square (p)">Pearson 卡方 χ² (p 值)</div>
+              <div class="kpi-value" id="out-chi2">—</div>
+              <div class="kpi-sub" id="out-chi2-p">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="精确双侧 Fisher p 值" data-en="Fisher's Exact (2-sided p)">精确双侧 Fisher p 值</div>
+              <div class="kpi-value" id="out-fisher-p">—</div>
+              <div class="kpi-sub" id="out-yates-p">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="比值比 OR (95% CI)" data-en="Odds Ratio (95% CI)">比值比 OR (95% CI)</div>
+              <div class="kpi-value" id="out-or">—</div>
+              <div class="kpi-sub" id="out-or-ci">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="相对危险度 RR (95% CI)" data-en="Relative Risk (95% CI)">相对危险度 RR (95% CI)</div>
+              <div class="kpi-value" id="out-rr">—</div>
+              <div class="kpi-sub" id="out-rr-ci">—</div>
+            </div>
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Diagnostic accuracy metrics" style="margin-bottom:0.85rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-zh="诊断/流行病学指标" data-en="Metric">诊断/流行病学指标</th>
+                  <th data-zh="计算值" data-en="Value">计算值</th>
+                  <th data-zh="说明" data-en="Notes">说明</th>
+                </tr>
+              </thead>
+              <tbody id="diag-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="copy-wrap">
+            <button type="button" class="btn btn-sm" command="--copy" commandfor="stat-2x2-summary" data-zh="复制论文可用统计描述" data-en="Copy Manuscript Summary">复制论文可用统计描述</button>
+            <span class="copy-tip" role="status"></span>
+          </div>
+          <pre id="stat-2x2-summary" class="code-block"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Sample Size Calculator -->
+    <section id="panel-ss" role="tabpanel" aria-labelledby="tab-ss" hidden>
+      <div class="workspace">
+        <div class="card">
+          <div class="field">
+            <label for="ss-mode" data-zh="终点指标类型" data-en="Endpoint Type">终点指标类型</label>
+            <select id="ss-mode">
+              <option value="proportion">两组率比较 (Two Proportions: p1 vs p2)</option>
+              <option value="mean">两组均数比较 (Two Means: μ1 vs μ2, σ)</option>
+            </select>
+          </div>
+
+          <div id="ss-prop-fields" class="form-grid">
+            <div class="field">
+              <label for="ss-p1" data-zh="试验组预期率 p1 (0–1)" data-en="Treatment Rate p1 (0–1)">试验组预期率 p1 (0–1)</label>
+              <input type="number" id="ss-p1" step="0.01" min="0.001" max="0.999" value="0.65">
+            </div>
+            <div class="field">
+              <label for="ss-p2" data-zh="对照组预期率 p2 (0–1)" data-en="Control Rate p2 (0–1)">对照组预期率 p2 (0–1)</label>
+              <input type="number" id="ss-p2" step="0.01" min="0.001" max="0.999" value="0.45">
+            </div>
+          </div>
+
+          <div id="ss-mean-fields" class="form-grid" hidden>
+            <div class="field">
+              <label for="ss-diff" data-zh="组间预期均数差 |μ1 - μ2|" data-en="Expected Mean Diff |μ1 - μ2|">组间预期均数差 |μ1 - μ2|</label>
+              <input type="number" id="ss-diff" step="0.1" min="0.001" value="5.0">
+            </div>
+            <div class="field">
+              <label for="ss-sd" data-zh="合并标准差 σ (SD)" data-en="Pooled Std Dev σ">合并标准差 σ (SD)</label>
+              <input type="number" id="ss-sd" step="0.1" min="0.001" value="10.0">
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="ss-alpha" data-zh="双侧检验水准 α" data-en="Two-sided α">双侧检验水准 α</label>
+              <select id="ss-alpha">
+                <option value="0.05" selected>0.05 (常用双侧)</option>
+                <option value="0.01">0.01 (严格)</option>
+                <option value="0.10">0.10 (探索性)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ss-power" data-zh="检验效能 Power (1-β)" data-en="Power (1-β)">检验效能 Power (1-β)</label>
+              <select id="ss-power">
+                <option value="0.80" selected>80% (0.80)</option>
+                <option value="0.85">85% (0.85)</option>
+                <option value="0.90">90% (0.90)</option>
+                <option value="0.95">95% (0.95)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="ss-ratio" data-zh="样本分配比 κ = n2/n1" data-en="Allocation Ratio κ = n2/n1">样本分配比 κ = n2/n1</label>
+              <input type="number" id="ss-ratio" step="0.1" min="0.2" max="5" value="1.0">
+            </div>
+            <div class="field">
+              <label for="ss-dropout" data-zh="预期失访/脱落率 (%)" data-en="Expected Dropout (%)">预期失访/脱落率 (%)</label>
+              <input type="number" id="ss-dropout" step="1" min="0" max="50" value="10">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label" data-zh="试验组 n1 / 对照组 n2" data-en="Group 1 (n1) / Group 2 (n2)">试验组 n1 / 对照组 n2</div>
+              <div class="kpi-value" id="out-ss-groups">—</div>
+              <div class="kpi-sub" data-zh="不含脱落基线样本" data-en="Baseline before dropout">不含脱落基线样本</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="基线总样本 N" data-en="Baseline Total N">基线总样本 N</div>
+              <div class="kpi-value" id="out-ss-total">—</div>
+              <div class="kpi-sub" id="out-ss-z">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="考虑脱落最终入组总例数" data-en="Dropout-Adjusted Total">考虑脱落最终入组总例数</div>
+              <div class="kpi-value" id="out-ss-adj">—</div>
+              <div class="kpi-sub" id="out-ss-adj-split">—</div>
+            </div>
+          </div>
+          <div class="copy-wrap">
+            <button type="button" class="btn btn-sm" command="--copy" commandfor="ss-summary" data-zh="复制标书/伦理样本量依据" data-en="Copy Protocol Justification">复制标书/伦理样本量依据</button>
+            <span class="copy-tip" role="status"></span>
+          </div>
+          <pre id="ss-summary" class="code-block"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div>
+        <h3 data-zh="需要一键出图的 SCI 临床科研 R/Python 脚本包（KM 生存曲线 / 森林图 / 列线图 / ROC / Table 1）？" data-en="Need Ready-to-Publish Clinical SCI Plotting Scripts (KM / Forest / Nomogram / ROC / Table 1)?">需要一键出图的 SCI 临床科研 R/Python 脚本包（KM 生存曲线 / 森林图 / 列线图 / ROC / Table 1）？</h3>
+        <p data-zh="AnityaLab「临床 SCI 15 套高频科研出图脚本包」现已上线面包多（¥79 即买即用），替换 CSV 一键导出 600 DPI 期刊级矢量图，也可在 anitya.fun 咨询 1 对 1 临床数据可视化代绘。" data-en="Get AnityaLab's 15-script Clinical SCI Plotting Pack (¥79 instant download on Mianbaoduo) — swap your CSV to export 600 DPI publication-grade vector figures.">AnityaLab「临床 SCI 15 套高频科研出图脚本包」现已上线面包多（¥79 即买即用），替换 CSV 一键导出 600 DPI 期刊级矢量图，也可在 anitya.fun 咨询 1 对 1 临床数据可视化代绘。</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://mbd.pub/o/bread/YZaZm55xaw==" target="_blank" rel="noopener noreferrer" data-zh="¥79 获取临床 SCI 15 脚本包" data-en="Get Clinical SCI 15-Script Pack (¥79)">¥79 获取临床 SCI 15 脚本包</a>
+        <a class="btn" href="https://anitya.fun" target="_blank" rel="noopener noreferrer" data-zh="定制科研绘图服务" data-en="Custom Plotting Service">定制科研绘图服务</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-zh="© 2026 无常 / AnityaLab · 100% 浏览器离线计算，零病例数据上传" data-en="© 2026 AnityaLab (无常) · 100% Offline, Zero Patient Data Upload">© 2026 无常 / AnityaLab · 100% 浏览器离线计算，零病例数据上传</div>
+      <div class="footer-links">
+        <a href="index.html" data-zh="返回工具箱首页" data-en="All Tools">返回工具箱首页</a>
+        <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多小店" data-en="Store">面包多小店</a>
+        <a href="https://anitya.fun" target="_blank" rel="noopener noreferrer">anitya.fun</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/clinical-stat.js"></script>
+</body>
+</html>

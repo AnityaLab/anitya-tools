@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PCB 差分阻抗 &amp; IPC-2152 载流温升计算器 | AnityaLab</title>
+  <meta name="description" content="免费在线离线 PCB 阻抗计算器：基于 Hammerstad-Jensen 模型求解微带线/带状线单端与差分阻抗，内置 IPC-2152 载流温升、走线宽度、电阻与压降计算。">
+  <link rel="canonical" href="https://anityalab.github.io/anitya-tools/pcb-calc.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PCB Differential Impedance & IPC-2152 Current Calculator",
+    "url": "https://anityalab.github.io/anitya-tools/pcb-calc.html",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span data-zh="AnityaLab 离线工具箱" data-en="AnityaLab Offline Tools">AnityaLab 离线工具箱</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" data-zh="首页" data-en="Home">首页</a>
+        <a href="pcb-calc.html" aria-current="page" data-zh="PCB阻抗/温升" data-en="PCB & IPC-2152">PCB阻抗/温升</a>
+        <a href="clinical-stat.html" data-zh="临床统计" data-en="Clinical Stat">临床统计</a>
+        <a href="docker-audit.html" data-zh="Docker体检" data-en="Docker Audit">Docker体检</a>
+        <a href="sarif-viewer.html" data-zh="SARIF查看器" data-en="SARIF Viewer">SARIF查看器</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Toggle color theme">☾</button>
+        <button type="button" id="lang-toggle" class="ctrl-btn" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1 data-zh="PCB 差分阻抗 &amp; IPC-2152 载流温升计算器" data-en="PCB Differential Impedance &amp; IPC-2152 Current Solver">PCB 差分阻抗 &amp; IPC-2152 载流温升计算器</h1>
+      <p class="lead" data-zh="Hammerstad-Jensen 微带线 / 带状线阻抗模型 + IPC-2152 载流温升与直流压降求解（100% 本地实时计算）。" data-en="Hammerstad-Jensen microstrip &amp; stripline impedance solver plus IPC-2152 trace width, temperature rise, and DC voltage drop.">Hammerstad-Jensen 微带线 / 带状线阻抗模型 + IPC-2152 载流温升与直流压降求解（100% 本地实时计算）。</p>
+    </div>
+
+    <div class="tablist" role="tablist" aria-label="PCB calculator modes">
+      <button type="button" role="tab" id="tab-imp" aria-selected="true" data-panel="panel-imp" data-zh="差分 / 单端阻抗 (Hammerstad-Jensen)" data-en="Impedance (Hammerstad-Jensen)">差分 / 单端阻抗 (Hammerstad-Jensen)</button>
+      <button type="button" role="tab" id="tab-ipc" aria-selected="false" data-panel="panel-ipc" data-zh="IPC-2152 载流与温升" data-en="IPC-2152 Current &amp; Temp Rise">IPC-2152 载流与温升</button>
+    </div>
+
+    <!-- Panel 1: Impedance -->
+    <section id="panel-imp" role="tabpanel" aria-labelledby="tab-imp">
+      <div class="workspace">
+        <div class="card">
+          <div class="field">
+            <label for="imp-topo" data-zh="传输线拓扑结构" data-en="Transmission Line Topology">传输线拓扑结构</label>
+            <select id="imp-topo">
+              <option value="microstrip">Surface Microstrip (表层微带线)</option>
+              <option value="stripline">Centered Stripline (内层对称带状线)</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="imp-unit" data-zh="长度单位" data-en="Length Unit">长度单位</label>
+              <select id="imp-unit">
+                <option value="mil">mil (1 mil = 0.0254 mm)</option>
+                <option value="mm">mm (毫米)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="imp-er" data-zh="介电常数 Er (FR4≈4.2)" data-en="Dielectric Constant Er">介电常数 Er (FR4≈4.2)</label>
+              <input type="number" id="imp-er" step="0.05" min="1.1" max="20" value="4.2">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="imp-w" data-zh="线宽 W" data-en="Trace Width W">线宽 W</label>
+              <input type="number" id="imp-w" step="0.1" min="0.05" value="7.0">
+            </div>
+            <div class="field">
+              <label for="imp-s" data-zh="差分间距 S" data-en="Pair Spacing S">差分间距 S</label>
+              <input type="number" id="imp-s" step="0.1" min="0.05" value="6.0">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="imp-h" data-zh="介质厚度 H (单侧参考面)" data-en="Dielectric Height H">介质厚度 H (单侧参考面)</label>
+              <input type="number" id="imp-h" step="0.1" min="0.05" value="4.0">
+            </div>
+            <div class="field">
+              <label for="imp-t" data-zh="铜厚 T (1oz≈1.38mil)" data-en="Copper Thickness T">铜厚 T (1oz≈1.38mil)</label>
+              <input type="number" id="imp-t" step="0.05" min="0.01" value="1.38">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-subtle btn-sm" id="preset-usb90" data-zh="USB 90Ω 预设" data-en="USB 90Ω Preset">USB 90Ω 预设</button>
+            <button type="button" class="btn btn-subtle btn-sm" id="preset-eth100" data-zh="千兆以太网 100Ω 预设" data-en="GbE 100Ω Preset">千兆以太网 100Ω 预设</button>
+            <button type="button" class="btn btn-subtle btn-sm" id="preset-rf50" data-zh="RF 50Ω 带状线预设" data-en="RF 50Ω Stripline">RF 50Ω 带状线预设</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label" data-zh="单端阻抗 Z0" data-en="Single-Ended Z0">单端阻抗 Z0</div>
+              <div class="kpi-value" id="out-z0">—</div>
+              <div class="kpi-sub">Ω (Ohm)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="边沿耦合差分 Zdiff" data-en="Differential Zdiff">边沿耦合差分 Zdiff</div>
+              <div class="kpi-value" id="out-zdiff">—</div>
+              <div class="kpi-sub">Ω (Ohm)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="奇模 / 偶模阻抗" data-en="Odd / Even Mode">奇模 / 偶模阻抗</div>
+              <div class="kpi-value" id="out-zoe">—</div>
+              <div class="kpi-sub">Zodd / Zeven (Ω)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="有效介电常数 / 延时" data-en="Eff. Er / Delay">有效介电常数 / 延时</div>
+              <div class="kpi-value" id="out-eeff">—</div>
+              <div class="kpi-sub" id="out-tpd">—</div>
+            </div>
+          </div>
+
+          <div id="pcb-svg-wrap" style="margin-bottom:0.85rem;"></div>
+
+          <div class="copy-wrap">
+            <button type="button" class="btn btn-sm" command="--copy" commandfor="imp-summary" data-zh="复制叠层计算摘要" data-en="Copy Stackup Summary">复制叠层计算摘要</button>
+            <span class="copy-tip" role="status"></span>
+          </div>
+          <pre id="imp-summary" class="code-block"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: IPC-2152 Current & Temperature Rise -->
+    <section id="panel-ipc" role="tabpanel" aria-labelledby="tab-ipc" hidden>
+      <div class="workspace">
+        <div class="card">
+          <div class="form-grid">
+            <div class="field">
+              <label for="ipc-current" data-zh="持续电流 I (A)" data-en="Continuous Current I (A)">持续电流 I (A)</label>
+              <input type="number" id="ipc-current" step="0.1" min="0.05" value="3.0">
+            </div>
+            <div class="field">
+              <label for="ipc-dt" data-zh="允许温升 ΔT (°C)" data-en="Allowed Temp Rise ΔT (°C)">允许温升 ΔT (°C)</label>
+              <input type="number" id="ipc-dt" step="1" min="1" max="100" value="10">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ipc-oz" data-zh="铜箔厚度 (oz)" data-en="Copper Weight (oz)">铜箔厚度 (oz)</label>
+              <select id="ipc-oz">
+                <option value="0.5">0.5 oz (17.5 µm / 0.69 mil)</option>
+                <option value="1" selected>1.0 oz (35.0 µm / 1.38 mil)</option>
+                <option value="2">2.0 oz (70.0 µm / 2.76 mil)</option>
+                <option value="3">3.0 oz (105.0 µm / 4.13 mil)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ipc-layer" data-zh="走线位置" data-en="Layer Type">走线位置</label>
+              <select id="ipc-layer">
+                <option value="external">External (表层走线)</option>
+                <option value="internal">Internal (内层走线)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ipc-plane" data-zh="IPC-2152 邻近参考铜面散热" data-en="Adjacent Copper Plane Cooling">IPC-2152 邻近参考铜面散热</label>
+              <select id="ipc-plane">
+                <option value="1.0">无邻近大铜面 (保守基线 ×1.00)</option>
+                <option value="0.72" selected>含 1oz 邻近地平面 (IPC-2152 修正 ×0.72)</option>
+                <option value="0.58">含多层 2oz 电源/地平面 (×0.58)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ipc-len" data-zh="走线长度 L (mm)" data-en="Trace Length L (mm)">走线长度 L (mm)</label>
+              <input type="number" id="ipc-len" step="5" min="1" value="100">
+            </div>
+          </div>
+          <div class="field">
+            <label for="ipc-tamb" data-zh="环境温度 Tamb (°C)" data-en="Ambient Temp Tamb (°C)">环境温度 Tamb (°C)</label>
+            <input type="number" id="ipc-tamb" step="1" min="-40" max="125" value="25">
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label" data-zh="推荐最小线宽 (mm)" data-en="Min Trace Width (mm)">推荐最小线宽 (mm)</div>
+              <div class="kpi-value" id="out-wmm">—</div>
+              <div class="kpi-sub" id="out-wmil">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="铜截面积" data-en="Cross-Section Area">铜截面积</div>
+              <div class="kpi-value" id="out-area">—</div>
+              <div class="kpi-sub">mil² / mm²</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="走线直流压降 ΔV" data-en="DC Voltage Drop ΔV">走线直流压降 ΔV</div>
+              <div class="kpi-value" id="out-vdrop">—</div>
+              <div class="kpi-sub" id="out-res">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-zh="发热功耗 / 稳态温度" data-en="Power Loss / Temp">发热功耗 / 稳态温度</div>
+              <div class="kpi-value" id="out-pwr">—</div>
+              <div class="kpi-sub" id="out-top">—</div>
+            </div>
+          </div>
+          <div class="copy-wrap">
+            <button type="button" class="btn btn-sm" command="--copy" commandfor="ipc-summary" data-zh="复制 IPC-2152 载流报告" data-en="Copy IPC-2152 Report">复制 IPC-2152 载流报告</button>
+            <span class="copy-tip" role="status"></span>
+          </div>
+          <pre id="ipc-summary" class="code-block"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div>
+        <h3 data-zh="正在做嘉立创 / KiCad / Altium 量产前 DFM 审查？" data-en="Preparing PCB Files for Manufacturing DFM Sign-Off?">正在做嘉立创 / KiCad / Altium 量产前 DFM 审查？</h3>
+        <p data-zh="试试 AnityaLab 开源的 eprj3-dfm-lint 自动化工程检查工具，或在面包多 / anitya.fun 联系定制硬件与工程脚本服务。" data-en="Check out AnityaLab's open-source eprj3-dfm-lint automated engineering linter, or browse custom hardware engineering toolkits at AnityaLab.">试试 AnityaLab 开源的 eprj3-dfm-lint 自动化工程检查工具，或在面包多 / anitya.fun 联系定制硬件与工程脚本服务。</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/AnityaLab/eprj3-dfm-lint" target="_blank" rel="noopener noreferrer">AnityaLab/eprj3-dfm-lint</a>
+        <a class="btn" href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多工程工具箱" data-en="AnityaLab Store">面包多工程工具箱</a>
+        <a class="btn" href="https://anitya.fun" target="_blank" rel="noopener noreferrer">anitya.fun</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-zh="© 2026 无常 / AnityaLab · 100% 浏览器离线计算" data-en="© 2026 AnityaLab (无常) · 100% Client-Side Offline">© 2026 无常 / AnityaLab · 100% 浏览器离线计算</div>
+      <div class="footer-links">
+        <a href="index.html" data-zh="返回工具箱首页" data-en="All Tools">返回工具箱首页</a>
+        <a href="https://github.com/AnityaLab" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多" data-en="Store">面包多</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/pcb-calc.js"></script>
+</body>
+</html>

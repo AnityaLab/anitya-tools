@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Docker Compose 私有化安全配置体检器 | AnityaLab</title>
+  <meta name="description" content="免费离线 Docker Compose 安全体检工具：粘贴 docker-compose.yml 即刻本地检测公网暴露的数据库/Redis端口、弱密码与硬编码密钥、privileged特权容器、缺少internal网络隔离与内存限制。">
+  <link rel="canonical" href="https://anityalab.github.io/anitya-tools/docker-audit.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Docker Compose Self-Hosted Security Auditor",
+    "url": "https://anityalab.github.io/anitya-tools/docker-audit.html",
+    "applicationCategory": "SecurityApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span data-zh="AnityaLab 离线工具箱" data-en="AnityaLab Offline Tools">AnityaLab 离线工具箱</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" data-zh="首页" data-en="Home">首页</a>
+        <a href="pcb-calc.html" data-zh="PCB阻抗/温升" data-en="PCB & IPC-2152">PCB阻抗/温升</a>
+        <a href="clinical-stat.html" data-zh="临床统计" data-en="Clinical Stat">临床统计</a>
+        <a href="docker-audit.html" aria-current="page" data-zh="Docker体检" data-en="Docker Audit">Docker体检</a>
+        <a href="sarif-viewer.html" data-zh="SARIF查看器" data-en="SARIF Viewer">SARIF查看器</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Toggle color theme">☾</button>
+        <button type="button" id="lang-toggle" class="ctrl-btn" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1 data-zh="Docker Compose 私有化安全配置体检器" data-en="Docker Compose Self-Hosted Security Auditor">Docker Compose 私有化安全配置体检器</h1>
+      <p class="lead" data-zh="粘贴任意 docker-compose.yml（Dify / n8n / Postgres / Redis / 企业内网栈），浏览器本地毫秒级静态体检——敏感密码与配置绝不上传任何服务器。" data-en="Paste any docker-compose.yml for instant client-side security static analysis. Flags exposed DB/Redis ports, hardcoded secrets, missing memory limits, privileged containers, and missing internal network isolation.">粘贴任意 docker-compose.yml（Dify / n8n / Postgres / Redis / 企业内网栈），浏览器本地毫秒级静态体检——敏感密码与配置绝不上传任何服务器。</p>
+    </div>
+
+    <div class="workspace">
+      <div class="card">
+        <div class="btn-row" style="margin-bottom:0.75rem;">
+          <button type="button" id="btn-sample-vuln" class="btn btn-subtle btn-sm" data-zh="载入高危示例 (Dify+DB)" data-en="Load Vulnerable Sample">载入高危示例 (Dify+DB)</button>
+          <button type="button" id="btn-sample-hardened" class="btn btn-subtle btn-sm" data-zh="载入加固示例" data-en="Load Hardened Sample">载入加固示例</button>
+          <button type="button" id="btn-run-audit" class="btn btn-primary btn-sm" data-zh="立即安全体检" data-en="Run Security Audit">立即安全体检</button>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="compose-input" data-zh="粘贴 docker-compose.yml 内容" data-en="Paste docker-compose.yml">粘贴 docker-compose.yml 内容</label>
+          <textarea id="compose-input" rows="22" spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label" data-zh="安全评分 / 等级" data-en="Security Score / Grade">安全评分 / 等级</div>
+            <div class="kpi-value" id="audit-score">—</div>
+            <div class="kpi-sub" id="audit-grade">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label" data-zh="高危 / 严重" data-en="Critical / High">高危 / 严重</div>
+            <div class="kpi-value" id="audit-crit-high" style="color:var(--danger);">—</div>
+            <div class="kpi-sub" data-zh="建议上线前必须修复" data-en="Must fix before prod">建议上线前必须修复</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label" data-zh="中危 / 提示" data-en="Medium / Info">中危 / 提示</div>
+            <div class="kpi-value" id="audit-med">—</div>
+            <div class="kpi-sub" id="audit-svc-count">—</div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:0.85rem;">
+          <button type="button" id="btn-export-md" class="btn btn-sm" data-zh="导出 Markdown 体检报告" data-en="Export Markdown Report">导出 Markdown 体检报告</button>
+        </div>
+
+        <div id="audit-findings" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+      </div>
+    </div>
+
+    <section class="cta-banner">
+      <div>
+        <h3 data-zh="不想手动踩坑加固？直接获取生产级 Dify + n8n 企业私有化安全部署包" data-en="Want a Production-Hardened Dify + n8n Enterprise Self-Hosted Stack Out of the Box?">不想手动踩坑加固？直接获取生产级 Dify + n8n 企业私有化安全部署包</h3>
+        <p data-zh="AnityaLab「Dify + n8n 企业级私有化安全部署包」（面包多 ¥99）：内置 internal 隔离网络、TLS 反向代理、自动备份脚本、OOM 资源限额与强密钥生成器，开箱通过全部安全体检项。" data-en="Get AnityaLab's Dify + n8n Enterprise Self-Hosted Kit (¥99 on Mianbaoduo): pre-hardened internal networks, TLS reverse proxy, memory limits, backup automation, and secret rotation scripts.">AnityaLab「Dify + n8n 企业级私有化安全部署包」（面包多 ¥99）：内置 internal 隔离网络、TLS 反向代理、自动备份脚本、OOM 资源限额与强密钥生成器，开箱通过全部安全体检项。</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://mbd.pub/o/bread/YZaZm55xbQ==" target="_blank" rel="noopener noreferrer" data-zh="¥99 获取 Dify+n8n 企业部署包" data-en="Get Dify+n8n Enterprise Kit (¥99)">¥99 获取 Dify+n8n 企业部署包</a>
+        <a class="btn" href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="更多私有化工具" data-en="All Kits">更多私有化工具</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-zh="© 2026 无常 / AnityaLab · 100% 本地浏览器静态审计，零配置上传" data-en="© 2026 AnityaLab (无常) · 100% Offline Static Audit">© 2026 无常 / AnityaLab · 100% 本地浏览器静态审计，零配置上传</div>
+      <div class="footer-links">
+        <a href="index.html" data-zh="返回工具箱首页" data-en="All Tools">返回工具箱首页</a>
+        <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多小店" data-en="Store">面包多小店</a>
+        <a href="https://github.com/AnityaLab" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/docker-audit.js"></script>
+</body>
+</html>
