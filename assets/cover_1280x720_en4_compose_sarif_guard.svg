@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Compose and SARIF Offline Guard Pro Offline License Key">
+  <defs>
+    <radialGradient id="glow1" cx="22%" cy="88%" r="55%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="84%" cy="18%" r="50%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="priceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="720" fill="#090f1d"/>
+  <rect width="1280" height="720" fill="url(#glow1)"/>
+  <rect width="1280" height="720" fill="url(#glow2)"/>
+  <rect x="24" y="24" width="1232" height="672" rx="18" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <rect x="56" y="54" width="430" height="34" rx="17" fill="#0f1d38" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="76" y="76" fill="#93c5fd" font-size="15" font-weight="700" letter-spacing="0.8" class="sans">VS CODE MARKETPLACE · OFFLINE ED25519 KEY</text>
+  <text x="1224" y="76" text-anchor="end" fill="#94a3b8" font-size="16" font-weight="600" letter-spacing="0.8" class="sans">ANITYALAB · anitya.fun</text>
+
+  <!-- Left Column Headline -->
+  <text x="56" y="156" fill="#f8fafc" font-size="44" font-weight="800" class="sans">Compose &amp; SARIF Guard</text>
+  <text x="56" y="208" fill="#f8fafc" font-size="44" font-weight="800" class="sans">Pro Offline License</text>
+
+  <text x="56" y="250" fill="#94a3b8" font-size="19" class="sans">Live Docker Compose security linting, .env AI-agent secret</text>
+  <text x="56" y="276" fill="#94a3b8" font-size="19" class="sans">guard, workspace batch audit &amp; SARIF 2.1.0 triage 100% locally.</text>
+
+  <!-- Price Badge -->
+  <rect x="56" y="302" width="196" height="44" rx="10" fill="url(#priceGrad)"/>
+  <text x="154" y="331" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="800" class="sans">$15 ONE-TIME</text>
+  <text x="270" y="331" fill="#e2e8f0" font-size="17" font-weight="700" class="sans">0%-Fee Base / Solana USDC · Zero Cloud</text>
+
+  <!-- Left Feature Cards -->
+  <g transform="translate(56, 368)">
+    <rect width="612" height="58" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <circle cx="24" cy="29" r="6" fill="#34d399"/>
+    <text x="44" y="25" fill="#f1f5f9" font-size="16" font-weight="700" class="sans">Workspace Batch Compose &amp; .env Compliance Audit</text>
+    <text x="44" y="46" fill="#94a3b8" font-size="14" class="sans">Scan every compose*.yml and .env across multi-repo workspaces offline</text>
+  </g>
+
+  <g transform="translate(56, 438)">
+    <rect width="612" height="58" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <circle cx="24" cy="29" r="6" fill="#34d399"/>
+    <text x="44" y="25" fill="#f1f5f9" font-size="16" font-weight="700" class="sans">Markdown &amp; Excel-Safe UTF-8 BOM CSV Export</text>
+    <text x="44" y="46" fill="#94a3b8" font-size="14" class="sans">Audit-ready compliance tables with formula-injection neutralization</text>
+  </g>
+
+  <g transform="translate(56, 508)">
+    <rect width="612" height="58" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <circle cx="24" cy="29" r="6" fill="#34d399"/>
+    <text x="44" y="25" fill="#f1f5f9" font-size="16" font-weight="700" class="sans">Custom .compose-guard-rules.json + Ed25519 Key</text>
+    <text x="44" y="46" fill="#94a3b8" font-size="14" class="sans">Local Node crypto.verify — zero license servers, works air-gapped</text>
+  </g>
+
+  <!-- Right Panel: Terminal Verification Window -->
+  <g transform="translate(706, 118)">
+    <rect width="518" height="492" rx="14" fill="#0b1325" stroke="#253654" stroke-width="1.5"/>
+    <path d="M14 0 H504 A14 14 0 0 1 518 14 V46 H0 V14 A14 14 0 0 1 14 0 Z" fill="#131f38"/>
+    <circle cx="24" cy="23" r="6" fill="#ef4444"/>
+    <circle cx="44" cy="23" r="6" fill="#f59e0b"/>
+    <circle cx="64" cy="23" r="6" fill="#10b981"/>
+    <text x="90" y="28" fill="#cbd5e1" font-size="15" font-weight="700" class="mono">compose-sarif-guard · offline verify</text>
+
+    <!-- Row 1 -->
+    <rect x="20" y="64" width="478" height="48" rx="8" fill="#111d34" stroke="#1e3154"/>
+    <rect x="32" y="76" width="52" height="24" rx="5" fill="#172554" stroke="#3b82f6"/>
+    <text x="58" y="93" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700" class="mono">FREE</text>
+    <text x="98" y="93" fill="#e2e8f0" font-size="14" class="mono">DCK-001..008 Compose + Quick Fix</text>
+    <rect x="406" y="76" width="80" height="24" rx="5" fill="#052e2b" stroke="#10b981"/>
+    <text x="446" y="93" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" class="mono">INCLUDED</text>
+
+    <!-- Row 2 -->
+    <rect x="20" y="122" width="478" height="48" rx="8" fill="#111d34" stroke="#1e3154"/>
+    <rect x="32" y="134" width="52" height="24" rx="5" fill="#172554" stroke="#3b82f6"/>
+    <text x="58" y="151" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700" class="mono">FREE</text>
+    <text x="98" y="151" fill="#e2e8f0" font-size="14" class="mono">.env AI-Agent Guard (ENV-001/002)</text>
+    <rect x="406" y="134" width="80" height="24" rx="5" fill="#052e2b" stroke="#10b981"/>
+    <text x="446" y="151" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" class="mono">INCLUDED</text>
+
+    <!-- Row 3 -->
+    <rect x="20" y="180" width="478" height="48" rx="8" fill="#111d34" stroke="#1e3154"/>
+    <rect x="32" y="192" width="52" height="24" rx="5" fill="#172554" stroke="#3b82f6"/>
+    <text x="58" y="209" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700" class="mono">FREE</text>
+    <text x="98" y="209" fill="#e2e8f0" font-size="14" class="mono">Offline SARIF 2.1.0 Explorer</text>
+    <rect x="406" y="192" width="80" height="24" rx="5" fill="#052e2b" stroke="#10b981"/>
+    <text x="446" y="209" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" class="mono">INCLUDED</text>
+
+    <!-- Row 4 -->
+    <rect x="20" y="246" width="478" height="48" rx="8" fill="#111d34" stroke="#2563eb" stroke-opacity="0.65"/>
+    <rect x="32" y="258" width="52" height="24" rx="5" fill="#1e1b4b" stroke="#818cf8"/>
+    <text x="58" y="275" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700" class="mono">PRO</text>
+    <text x="98" y="275" fill="#f8fafc" font-size="14" font-weight="600" class="mono">Workspace Batch Audit Scan</text>
+    <rect x="406" y="258" width="80" height="24" rx="5" fill="#052e2b" stroke="#34d399"/>
+    <text x="446" y="275" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" class="mono">UNLOCKED</text>
+
+    <!-- Row 5 -->
+    <rect x="20" y="304" width="478" height="48" rx="8" fill="#111d34" stroke="#2563eb" stroke-opacity="0.65"/>
+    <rect x="32" y="316" width="52" height="24" rx="5" fill="#1e1b4b" stroke="#818cf8"/>
+    <text x="58" y="333" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700" class="mono">PRO</text>
+    <text x="98" y="333" fill="#f8fafc" font-size="14" font-weight="600" class="mono">Markdown + UTF-8 BOM CSV Export</text>
+    <rect x="406" y="316" width="80" height="24" rx="5" fill="#052e2b" stroke="#34d399"/>
+    <text x="446" y="333" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" class="mono">UNLOCKED</text>
+
+    <!-- Row 6 -->
+    <rect x="20" y="362" width="478" height="48" rx="8" fill="#111d34" stroke="#2563eb" stroke-opacity="0.65"/>
+    <rect x="32" y="374" width="52" height="24" rx="5" fill="#1e1b4b" stroke="#818cf8"/>
+    <text x="58" y="391" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700" class="mono">PRO</text>
+    <text x="98" y="391" fill="#f8fafc" font-size="14" font-weight="600" class="mono">Custom .compose-guard-rules.json</text>
+    <rect x="406" y="374" width="80" height="24" rx="5" fill="#052e2b" stroke="#34d399"/>
+    <text x="446" y="391" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" class="mono">UNLOCKED</text>
+
+    <!-- Key Row -->
+    <rect x="20" y="424" width="478" height="48" rx="8" fill="#0d172a" stroke="#334155"/>
+    <rect x="32" y="436" width="52" height="24" rx="5" fill="#1e293b" stroke="#64748b"/>
+    <text x="58" y="453" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700" class="mono">KEY</text>
+    <text x="98" y="453" fill="#93c5fd" font-size="14" class="mono">CSGPRO1.&lt;Ed25519 Local Sig&gt;</text>
+    <rect x="406" y="436" width="80" height="24" rx="5" fill="#052e2b" stroke="#10b981"/>
+    <text x="446" y="453" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" class="mono">OFFLINE</text>
+  </g>
+
+  <!-- Bottom Pills -->
+  <g transform="translate(56, 622)">
+    <rect x="0" y="0" width="212" height="36" rx="18" fill="#0f172a" stroke="#1e293b"/>
+    <text x="106" y="23" text-anchor="middle" fill="#cbd5e1" font-size="13.5" font-weight="600" class="sans">VS Code · Cursor · Windsurf</text>
+
+    <rect x="226" y="0" width="166" height="36" rx="18" fill="#0f172a" stroke="#1e293b"/>
+    <text x="309" y="23" text-anchor="middle" fill="#cbd5e1" font-size="13.5" font-weight="600" class="sans">Zero Runtime Deps</text>
+
+    <rect x="406" y="0" width="144" height="36" rx="18" fill="#0f172a" stroke="#1e293b"/>
+    <text x="478" y="23" text-anchor="middle" fill="#cbd5e1" font-size="13.5" font-weight="600" class="sans">No Subscription</text>
+
+    <rect x="564" y="0" width="136" height="36" rx="18" fill="#0f172a" stroke="#1e293b"/>
+    <text x="632" y="23" text-anchor="middle" fill="#cbd5e1" font-size="13.5" font-weight="600" class="sans">Zero Telemetry</text>
+  </g>
+</svg>
