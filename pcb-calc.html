@@ -1,12 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow">
   <title>PCB 差分阻抗 &amp; IPC-2152 载流温升计算器 | AnityaLab</title>
-  <meta name="description" content="免费在线离线 PCB 阻抗计算器：基于 Hammerstad-Jensen 模型求解微带线/带状线单端与差分阻抗，内置 IPC-2152 载流温升、走线宽度、电阻与压降计算。">
+  <meta name="description" content="免费 100% 离线 PCB 阻抗与载流计算器：基于 Hammerstad-Jensen 模型精确求解表层微带线与内层带状线单端/差分阻抗，内置 IPC-2152 走线载流温升、线宽、直流电阻与压降计算。">
   <link rel="canonical" href="https://anityalab.github.io/anitya-tools/pcb-calc.html">
+  <meta property="og:site_name" content="AnityaLab Offline Tools">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="PCB 差分阻抗 &amp; IPC-2152 载流温升计算器 — 100% 浏览器离线求解">
+  <meta property="og:description" content="Hammerstad-Jensen 微带线/带状线单端与边沿耦合差分阻抗计算 + IPC-2152 载流温升与直流压降求解，零后端、零图纸上传。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anityalab.github.io/anitya-tools/pcb-calc.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PCB Differential Impedance &amp; IPC-2152 Current Calculator | AnityaLab">
+  <meta name="twitter:description" content="100% offline Hammerstad-Jensen microstrip/stripline impedance solver and IPC-2152 trace width, temperature rise, and voltage drop calculator.">
+  <meta name="twitter:url" content="https://anityalab.github.io/anitya-tools/pcb-calc.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="assets/styles.css">
   <script type="application/ld+json">
@@ -14,9 +25,30 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "PCB Differential Impedance & IPC-2152 Current Calculator",
+    "alternateName": "PCB 差分阻抗与 IPC-2152 载流温升计算器",
+    "description": "Free 100% offline client-side PCB calculator featuring Hammerstad-Jensen microstrip and stripline single-ended/differential impedance solving with live stackup SVG, plus IPC-2152 current capacity, trace width, and DC voltage drop.",
     "url": "https://anityalab.github.io/anitya-tools/pcb-calc.html",
     "applicationCategory": "UtilitiesApplication",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+    "operatingSystem": "All",
+    "browserRequirements": "Requires a modern HTML5 browser with JavaScript enabled; works 100% offline.",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "featureList": [
+      "Hammerstad-Jensen surface microstrip & centered stripline impedance",
+      "Edge-coupled differential impedance (Zdiff, Zodd, Zeven, Er_eff, delay)",
+      "IPC-2152 external/internal trace current capacity & temperature rise",
+      "DC trace resistance, voltage drop, and power dissipation"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Zhiyang Guo (AnityaLab / 无常)",
+      "url": "https://anitya.fun"
+    }
   }
   </script>
 </head>
@@ -224,7 +256,7 @@
 
     <section class="cta-banner">
       <div>
-        <h3 data-zh="正在做嘉立创 / KiCad / Altium 量产前 DFM 审查？" data-en="Preparing PCB Files for Manufacturing DFM Sign-Off?">正在做嘉立创 / KiCad / Altium 量产前 DFM 审查？</h3>
+        <h2 data-zh="正在做嘉立创 / KiCad / Altium 量产前 DFM 审查？" data-en="Preparing PCB Files for Manufacturing DFM Sign-Off?">正在做嘉立创 / KiCad / Altium 量产前 DFM 审查？</h2>
         <p data-zh="试试 AnityaLab 开源的 eprj3-dfm-lint 自动化工程检查工具，或在面包多 / anitya.fun 联系定制硬件与工程脚本服务。" data-en="Check out AnityaLab's open-source eprj3-dfm-lint automated engineering linter, or browse custom hardware engineering toolkits at AnityaLab.">试试 AnityaLab 开源的 eprj3-dfm-lint 自动化工程检查工具，或在面包多 / anitya.fun 联系定制硬件与工程脚本服务。</p>
       </div>
       <div class="btn-row">
@@ -233,15 +265,43 @@
         <a class="btn" href="https://anitya.fun" target="_blank" rel="noopener noreferrer">anitya.fun</a>
       </div>
     </section>
+
+    <nav class="tool-crosslinks" aria-label="Switch offline tool">
+      <span class="tool-crosslinks-label" data-zh="离线工具直达：" data-en="Offline Toolkit:">离线工具直达：</span>
+      <a href="index.html" data-zh="工具箱首页" data-en="Hub">工具箱首页</a>
+      <a href="pcb-calc.html" aria-current="page" data-zh="PCB 阻抗 / IPC-2152" data-en="PCB &amp; IPC-2152">PCB 阻抗 / IPC-2152</a>
+      <a href="clinical-stat.html" data-zh="临床医学统计" data-en="Clinical Stat">临床医学统计</a>
+      <a href="docker-audit.html" data-zh="Docker 安全体检" data-en="Docker Audit">Docker 安全体检</a>
+      <a href="sarif-viewer.html" data-zh="SARIF 2.1.0 查看器" data-en="SARIF Viewer">SARIF 2.1.0 查看器</a>
+    </nav>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div data-zh="© 2026 无常 / AnityaLab · 100% 浏览器离线计算" data-en="© 2026 AnityaLab (无常) · 100% Client-Side Offline">© 2026 无常 / AnityaLab · 100% 浏览器离线计算</div>
-      <div class="footer-links">
-        <a href="index.html" data-zh="返回工具箱首页" data-en="All Tools">返回工具箱首页</a>
-        <a href="https://github.com/AnityaLab" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多" data-en="Store">面包多</a>
+    <div class="container">
+      <div class="footer-ecosystem">
+        <p class="footer-ecosystem-title" data-zh="更多免费离线工具与 MIT 开源模板" data-en="More Free Offline Tools &amp; Starter Kits">更多免费离线工具与 MIT 开源模板</p>
+        <ul class="footer-kit-list">
+          <li>
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/tablecleaner-pro/" target="_blank" rel="noopener noreferrer">TableCleaner Pro (Firefox)</a>
+            <span class="footer-kit-sep">·</span>
+            <a href="https://mbd.pub/o/bread/YZaZm59xZA==" target="_blank" rel="noopener noreferrer" data-zh="Pro 离线授权" data-en="Pro License">Pro 离线授权</a>
+          </li>
+          <li><a href="https://github.com/AnityaLab/agent-rag-eval-starter" target="_blank" rel="noopener noreferrer">agent-rag-eval-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/dify-n8n-enterprise-workflows-starter" target="_blank" rel="noopener noreferrer">dify-n8n-enterprise-workflows-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/clinical-sci-plots-starter" target="_blank" rel="noopener noreferrer">clinical-sci-plots-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/excel-pdf-offline-toolbox-starter" target="_blank" rel="noopener noreferrer">excel-pdf-offline-toolbox-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/playwright-e2e-scaffolds-starter" target="_blank" rel="noopener noreferrer">playwright-e2e-scaffolds-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/sci-plot-templates-starter" target="_blank" rel="noopener noreferrer">sci-plot-templates-starter</a></li>
+          <li><a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="AnityaLab Pro 工具商店" data-en="AnityaLab Pro Storefront">AnityaLab Pro 工具商店</a></li>
+        </ul>
+      </div>
+      <div class="footer-inner">
+        <div data-zh="© 2026 无常 / AnityaLab · 100% 浏览器离线计算" data-en="© 2026 AnityaLab (无常) · 100% Client-Side Offline">© 2026 无常 / AnityaLab · 100% 浏览器离线计算</div>
+        <div class="footer-links">
+          <a href="index.html" data-zh="返回工具箱首页" data-en="All Tools">返回工具箱首页</a>
+          <a href="https://github.com/AnityaLab" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多" data-en="Store">面包多</a>
+        </div>
       </div>
     </div>
   </footer>

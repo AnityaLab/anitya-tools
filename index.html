@@ -1,16 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow">
   <title>AnityaLab 工程与科研离线工具箱 | PCB阻抗 · 临床统计 · Docker体检 · SARIF查看器</title>
-  <meta name="description" content="无常 / AnityaLab 打造的 100% 浏览器本地离线工程计算器合集：PCB差分阻抗与IPC-2152载流温升计算器、临床医学样本量与四格表卡方/Fisher/OR计算器、Docker Compose 安全配置体检器、SARIF 2.1.0 离线查看器。">
+  <meta name="description" content="无常 / AnityaLab 打造的 100% 浏览器本地离线工程与科研计算器合集（零后端、零数据上传、永久免费）：PCB 差分阻抗与 IPC-2152 载流温升计算器、临床医学样本量与四格表卡方/Fisher/OR 计算器、Docker Compose 安全配置体检器、SARIF 2.1.0 离线查看器。">
+  <link rel="canonical" href="https://anityalab.github.io/anitya-tools/">
+  <meta property="og:site_name" content="AnityaLab Offline Tools">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="AnityaLab 工程与科研离线工具箱 — 零后端 · 隐私安全">
-  <meta property="og:description" content="4 款免费专业浏览器离线工具：PCB阻抗/IPC-2152、临床统计速算、Docker Compose 安全审计、SARIF 2.1.0 报告查看器。">
+  <meta property="og:description" content="4 款免费专业浏览器离线工具：PCB 差分阻抗/IPC-2152 温升、临床医学统计速算、Docker Compose 安全审计、SARIF 2.1.0 安全报告查看器。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anityalab.github.io/anitya-tools/">
-  <link rel="canonical" href="https://anityalab.github.io/anitya-tools/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AnityaLab 工程与科研离线工具箱 — 100% Browser Offline Toolkit">
+  <meta name="twitter:description" content="Free zero-backend browser offline tools: PCB impedance & IPC-2152 solver, clinical biostatistics calculator, Docker Compose security auditor, and SARIF 2.1.0 viewer.">
+  <meta name="twitter:url" content="https://anityalab.github.io/anitya-tools/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="assets/styles.css">
   <script type="application/ld+json">
@@ -18,13 +25,28 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "AnityaLab Free Engineering & Research Offline Toolkit",
+    "alternateName": "AnityaLab 工程与科研离线工具箱",
+    "description": "100% offline client-side engineering and research web toolkit: PCB differential impedance & IPC-2152 solver, clinical biostatistics sample size & 2x2 calculator, Docker Compose security auditor, and SARIF 2.1.0 viewer.",
     "url": "https://anityalab.github.io/anitya-tools/",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "browserRequirements": "Requires a modern HTML5 browser with JavaScript enabled; works 100% offline after load.",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "featureList": [
+      "PCB Differential Impedance & IPC-2152 Current/Temp Rise Calculator",
+      "Clinical Biostatistics Sample Size & 2x2 Chi-Square / Fisher / OR Calculator",
+      "Docker Compose Self-Hosted Security Configuration Auditor",
+      "SARIF 2.1.0 Offline Security Report Viewer with CSV/Markdown Export"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
     "author": {
-      "@type": "Organization",
-      "name": "AnityaLab (无常)",
+      "@type": "Person",
+      "name": "Zhiyang Guo (AnityaLab / 无常)",
       "url": "https://anitya.fun"
     }
   }
@@ -100,9 +122,112 @@
       </article>
     </section>
 
+    <section class="ecosystem-section" aria-labelledby="ecosystem-heading">
+      <div class="ecosystem-head">
+        <div>
+          <h2 id="ecosystem-heading" data-zh="更多免费离线工具与 MIT 开源模板" data-en="More Free Offline Tools &amp; Starter Kits">更多免费离线工具与 MIT 开源模板</h2>
+          <p data-zh="AnityaLab 维护的浏览器扩展与 6 套 MIT 开源工程脚手架，全部支持本地离线运行；完整生产级进阶包可在面包多小店获取。" data-en="Local-first browser extension and 6 open-source MIT starter repositories maintained by AnityaLab, plus full production bundles in the Pro storefront.">AnityaLab 维护的浏览器扩展与 6 套 MIT 开源工程脚手架，全部支持本地离线运行；完整生产级进阶包可在面包多小店获取。</p>
+        </div>
+        <a class="btn btn-sm" href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="浏览完整 Pro 商店 →" data-en="Browse Pro Storefront →">浏览完整 Pro 商店 →</a>
+      </div>
+
+      <div class="kit-grid">
+        <article class="kit-card">
+          <div class="kit-meta">
+            <span class="kit-badge" data-zh="浏览器扩展" data-en="Browser Extension">浏览器扩展</span>
+            <span>Firefox / Offline</span>
+          </div>
+          <h3>TableCleaner Pro</h3>
+          <p data-zh="一键提取网页复杂 HTML 表格、清洗合并单元格并离线导出整洁 CSV/Excel/Markdown，零云端上传。" data-en="Extract, sanitize, and export complex web HTML tables to clean CSV, Excel, or Markdown 100% locally in your browser.">一键提取网页复杂 HTML 表格、清洗合并单元格并离线导出整洁 CSV/Excel/Markdown，零云端上传。</p>
+          <div class="kit-links">
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/tablecleaner-pro/" target="_blank" rel="noopener noreferrer" data-zh="Firefox 扩展商店" data-en="Firefox Add-ons">Firefox 扩展商店</a>
+            <a href="https://mbd.pub/o/bread/YZaZm59xZA==" target="_blank" rel="noopener noreferrer" data-zh="Pro 离线授权" data-en="Pro Offline License">Pro 离线授权</a>
+          </div>
+        </article>
+
+        <article class="kit-card">
+          <div class="kit-meta">
+            <span class="kit-badge" data-zh="AI Agent / RAG" data-en="AI Agent / RAG">AI Agent / RAG</span>
+            <span>MIT · Python</span>
+          </div>
+          <h3>agent-rag-eval-starter</h3>
+          <p data-zh="纯离线确定性 Python 护栏与评测脚本：引用溯源校验、Pydantic v2 工具调用防火墙、PII/密钥/JWT 出口脱敏。" data-en="100% offline deterministic Python guardrails &amp; eval starter: citation grounding, Pydantic v2 tool-call firewall, and PII/API-key/JWT redactor.">纯离线确定性 Python 护栏与评测脚本：引用溯源校验、Pydantic v2 工具调用防火墙、PII/密钥/JWT 出口脱敏。</p>
+          <div class="kit-links">
+            <a href="https://github.com/AnityaLab/agent-rag-eval-starter" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+            <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="Pro 完整包" data-en="Pro Store">Pro 完整包</a>
+          </div>
+        </article>
+
+        <article class="kit-card">
+          <div class="kit-meta">
+            <span class="kit-badge" data-zh="企业自动化" data-en="Enterprise Workflows">企业自动化</span>
+            <span>MIT · Dify + n8n</span>
+          </div>
+          <h3>dify-n8n-enterprise-workflows-starter</h3>
+          <p data-zh="企业级 Dify (DSL 0.1.5) 与 n8n 自动化模板：飞书/企微 KPI 异常告警、双护栏防幻觉 RAG 与离线校验器。" data-en="Enterprise Dify (DSL 0.1.5) + n8n workflow templates for KPI anomaly alerting and double-guardrail anti-hallucination RAG with offline validator.">企业级 Dify (DSL 0.1.5) 与 n8n 自动化模板：飞书/企微 KPI 异常告警、双护栏防幻觉 RAG 与离线校验器。</p>
+          <div class="kit-links">
+            <a href="https://github.com/AnityaLab/dify-n8n-enterprise-workflows-starter" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+            <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="Pro 完整包" data-en="Pro Store">Pro 完整包</a>
+          </div>
+        </article>
+
+        <article class="kit-card">
+          <div class="kit-meta">
+            <span class="kit-badge" data-zh="临床医学绘图" data-en="Clinical SCI Plots">临床医学绘图</span>
+            <span>MIT · Python</span>
+          </div>
+          <h3>clinical-sci-plots-starter</h3>
+          <p data-zh="纯 NumPy/SciPy/Matplotlib 生成 300 DPI 期刊级临床图表：Table 1 基线表、Kaplan-Meier 生存曲线与多因素 Cox 森林图。" data-en="Publication-ready 300 DPI Python/Matplotlib clinical plots (Table 1, Kaplan-Meier + at-risk table, Cox forest) using pure NumPy/SciPy.">纯 NumPy/SciPy/Matplotlib 生成 300 DPI 期刊级临床图表：Table 1 基线表、Kaplan-Meier 生存曲线与多因素 Cox 森林图。</p>
+          <div class="kit-links">
+            <a href="https://github.com/AnityaLab/clinical-sci-plots-starter" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+            <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="Pro 完整包" data-en="Pro Store">Pro 完整包</a>
+          </div>
+        </article>
+
+        <article class="kit-card">
+          <div class="kit-meta">
+            <span class="kit-badge" data-zh="办公自动化" data-en="Office Automation">办公自动化</span>
+            <span>MIT · Python</span>
+          </div>
+          <h3>excel-pdf-offline-toolbox-starter</h3>
+          <p data-zh="100% 本地离线 Excel 与 PDF 办公自动化工具箱：PDF 表格抽取、多表合并去重标红、财务/库存双表对账。" data-en="100% offline local Python Excel &amp; PDF automation starter: PDF table extraction, Excel merge/dedup/highlight, and two-table reconciliation.">100% 本地离线 Excel 与 PDF 办公自动化工具箱：PDF 表格抽取、多表合并去重标红、财务/库存双表对账。</p>
+          <div class="kit-links">
+            <a href="https://github.com/AnityaLab/excel-pdf-offline-toolbox-starter" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+            <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="Pro 完整包" data-en="Pro Store">Pro 完整包</a>
+          </div>
+        </article>
+
+        <article class="kit-card">
+          <div class="kit-meta">
+            <span class="kit-badge" data-zh="QA / E2E 测试" data-en="E2E QA Testing">QA / E2E 测试</span>
+            <span>MIT · Playwright</span>
+          </div>
+          <h3>playwright-e2e-scaffolds-starter</h3>
+          <p data-zh="生产级 Python + Playwright 端到端自动化测试脚手架，附带 100% 离线本地演示靶场，开箱即跑回归校验。" data-en="Production-grade Python + Playwright E2E testing &amp; QA scaffolds bundled with a 100% offline local demo server.">生产级 Python + Playwright 端到端自动化测试脚手架，附带 100% 离线本地演示靶场，开箱即跑回归校验。</p>
+          <div class="kit-links">
+            <a href="https://github.com/AnityaLab/playwright-e2e-scaffolds-starter" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+            <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="Pro 完整包" data-en="Pro Store">Pro 完整包</a>
+          </div>
+        </article>
+
+        <article class="kit-card">
+          <div class="kit-meta">
+            <span class="kit-badge" data-zh="顶刊科研绘图" data-en="Scientific Plotting">顶刊科研绘图</span>
+            <span>MIT · Matplotlib</span>
+          </div>
+          <h3>sci-plot-templates-starter</h3>
+          <p data-zh="Nature/Science/Cell 风格 300 DPI 科研绘图模板与样式引擎，支持一键导出 PNG/PDF/SVG 高清矢量图。" data-en="Publication-ready 300 DPI Nature/Science/Cell Python &amp; Matplotlib templates with style engine and PNG/PDF/SVG vector export.">Nature/Science/Cell 风格 300 DPI 科研绘图模板与样式引擎，支持一键导出 PNG/PDF/SVG 高清矢量图。</p>
+          <div class="kit-links">
+            <a href="https://github.com/AnityaLab/sci-plot-templates-starter" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+            <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="Pro 完整包" data-en="Pro Store">Pro 完整包</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="cta-banner" aria-label="AnityaLab ecosystem">
       <div>
-        <h3 data-zh="需要生产级自动化脚本包、企业级部署模板或定制工程工具？" data-en="Need Production Automation Kits, Enterprise Self-Hosted Stacks, or Custom Tools?">需要生产级自动化脚本包、企业级部署模板或定制工程工具？</h3>
+        <h2 data-zh="需要生产级自动化脚本包、企业级部署模板或定制工程工具？" data-en="Need Production Automation Kits, Enterprise Self-Hosted Stacks, or Custom Tools?">需要生产级自动化脚本包、企业级部署模板或定制工程工具？</h2>
         <p data-zh="访问无常 / AnityaLab 官方主站、开源工具仓库与面包多小店，获取临床 SCI 科研脚本包、Dify+n8n 企业级私有化安全部署包与 TableCleaner Pro 离线浏览器扩展。" data-en="Explore AnityaLab's open-source tools on GitHub and ready-to-deploy engineering kits on Mianbaoduo, including Clinical SCI script packs, Dify+n8n Enterprise Kits, and TableCleaner Pro.">访问无常 / AnityaLab 官方主站、开源工具仓库与面包多小店，获取临床 SCI 科研脚本包、Dify+n8n 企业级私有化安全部署包与 TableCleaner Pro 离线浏览器扩展。</p>
       </div>
       <div class="btn-row">

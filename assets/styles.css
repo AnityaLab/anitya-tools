@@ -639,6 +639,7 @@ pre.code-block {
   flex-wrap: wrap;
 }
 
+.cta-banner h2,
 .cta-banner h3 {
   margin: 0 0 0.25rem;
   font-size: 1.02rem;
@@ -649,6 +650,132 @@ pre.code-block {
   font-size: 0.88rem;
   color: var(--muted);
   max-width: 660px;
+}
+
+/* Cross-linking bar between tools */
+.tool-crosslinks {
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.tool-crosslinks-label {
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 0.2rem;
+}
+
+.tool-crosslinks a {
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.tool-crosslinks a:hover,
+.tool-crosslinks a[aria-current="page"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  text-decoration: none;
+}
+
+/* Subtle Ecosystem & Starter Kits Section (Hub) */
+.ecosystem-section {
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.ecosystem-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.ecosystem-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.ecosystem-head p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.kit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.95rem;
+}
+
+.kit-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.kit-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.kit-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.kit-badge {
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--accent);
+}
+
+.kit-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.kit-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  flex: 1;
+}
+
+.kit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 /* Dropzone */
@@ -671,9 +798,47 @@ pre.code-block {
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
-  padding-block: 1.35rem;
-  font-size: 0.86rem;
+  padding-block: 1.5rem;
+  font-size: 0.85rem;
   color: var(--muted);
+}
+
+.footer-ecosystem {
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-ecosystem-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.footer-kit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.45rem 1rem;
+  font-size: 0.81rem;
+}
+
+.footer-kit-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.footer-kit-list a {
+  font-weight: 600;
+}
+
+.footer-kit-sep {
+  color: var(--border);
 }
 
 .footer-inner {

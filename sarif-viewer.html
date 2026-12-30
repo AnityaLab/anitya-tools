@@ -1,12 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow">
   <title>SARIF 2.1.0 漏洞报告浏览器离线查看器 | AnityaLab</title>
-  <meta name="description" content="免费 100% 离线 SARIF 2.1.0 安全扫描报告查看器：支持 Semgrep / CodeQL / Trivy / sarif_audit 结果，本地拖拽解析严重等级仪表盘、规则筛选、代码路径追踪与 CSV/Markdown 导出。">
+  <meta name="description" content="免费 100% 离线 SARIF 2.1.0 安全扫描报告查看器：本地拖拽或粘贴 Semgrep / CodeQL / Trivy / sarif_audit 结果，秒级生成严重等级仪表盘、规则筛选、代码路径追踪与 BOM CSV / Markdown 导出，零源码上传。">
   <link rel="canonical" href="https://anityalab.github.io/anitya-tools/sarif-viewer.html">
+  <meta property="og:site_name" content="AnityaLab Offline Tools">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="SARIF 2.1.0 漏洞报告浏览器离线查看器 — 零源码上传 | AnityaLab">
+  <meta property="og:description" content="纯前端解析 Semgrep / CodeQL / Trivy / sarif_audit 的 .sarif 文件：严重等级统计、规则筛选、代码流追踪与 CSV/Markdown 导出。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anityalab.github.io/anitya-tools/sarif-viewer.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SARIF 2.1.0 Offline Security Report Viewer | AnityaLab">
+  <meta name="twitter:description" content="100% offline browser viewer for SARIF 2.1.0 security reports (Semgrep, CodeQL, Trivy, sarif_audit) with severity dashboard, rule filtering, code flows, and CSV/Markdown export.">
+  <meta name="twitter:url" content="https://anityalab.github.io/anitya-tools/sarif-viewer.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="assets/styles.css">
   <script type="application/ld+json">
@@ -14,9 +25,30 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "SARIF 2.1.0 Offline Security Report Viewer",
+    "alternateName": "SARIF 2.1.0 漏洞报告浏览器离线查看器",
+    "description": "Free 100% offline client-side viewer for SARIF 2.1.0 static analysis security reports (Semgrep, CodeQL, Trivy, sarif_audit) with severity dashboard, rule and keyword filtering, code-flow inspection, and BOM CSV/Markdown export.",
     "url": "https://anityalab.github.io/anitya-tools/sarif-viewer.html",
     "applicationCategory": "SecurityApplication",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+    "operatingSystem": "All",
+    "browserRequirements": "Requires a modern HTML5 browser with JavaScript enabled; works 100% offline with zero source-path upload.",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "featureList": [
+      "Drag-and-drop or paste SARIF 2.1.0 JSON reports locally",
+      "Severity KPI dashboard (Error, Warning, Note) and rule filtering",
+      "File location, line number, and code-flow step inspection",
+      "One-click BOM CSV and Markdown triage report export"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Zhiyang Guo (AnityaLab / 无常)",
+      "url": "https://anitya.fun"
+    }
   }
   </script>
 </head>
@@ -134,7 +166,7 @@
 
     <section class="cta-banner">
       <div>
-        <h3 data-zh="需要 CI/CD 自动门禁、SARIF 跨扫描器去重聚合与 PDF/HTML 合规审计报告？" data-en="Need CI/CD Security Gates, Multi-Scanner SARIF Deduplication &amp; Compliance Reports?">需要 CI/CD 自动门禁、SARIF 跨扫描器去重聚合与 PDF/HTML 合规审计报告？</h3>
+        <h2 data-zh="需要 CI/CD 自动门禁、SARIF 跨扫描器去重聚合与 PDF/HTML 合规审计报告？" data-en="Need CI/CD Security Gates, Multi-Scanner SARIF Deduplication &amp; Compliance Reports?">需要 CI/CD 自动门禁、SARIF 跨扫描器去重聚合与 PDF/HTML 合规审计报告？</h2>
         <p data-zh="查看 AnityaLab 开源项目 sarif_audit（统一聚合 Semgrep/Bandit/Gitleaks SARIF 并执行基线门禁），或访问面包多小店获取完整工程安全工具集。" data-en="Check out AnityaLab/sarif_audit on GitHub for multi-scanner SARIF deduplication and CI gating, or explore AnityaLab's security toolkits.">查看 AnityaLab 开源项目 sarif_audit（统一聚合 Semgrep/Bandit/Gitleaks SARIF 并执行基线门禁），或访问面包多小店获取完整工程安全工具集。</p>
       </div>
       <div class="btn-row">
@@ -142,15 +174,43 @@
         <a class="btn" href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多工具小店" data-en="AnityaLab Store">面包多工具小店</a>
       </div>
     </section>
+
+    <nav class="tool-crosslinks" aria-label="Switch offline tool">
+      <span class="tool-crosslinks-label" data-zh="离线工具直达：" data-en="Offline Toolkit:">离线工具直达：</span>
+      <a href="index.html" data-zh="工具箱首页" data-en="Hub">工具箱首页</a>
+      <a href="pcb-calc.html" data-zh="PCB 阻抗 / IPC-2152" data-en="PCB &amp; IPC-2152">PCB 阻抗 / IPC-2152</a>
+      <a href="clinical-stat.html" data-zh="临床医学统计" data-en="Clinical Stat">临床医学统计</a>
+      <a href="docker-audit.html" data-zh="Docker 安全体检" data-en="Docker Audit">Docker 安全体检</a>
+      <a href="sarif-viewer.html" aria-current="page" data-zh="SARIF 2.1.0 查看器" data-en="SARIF Viewer">SARIF 2.1.0 查看器</a>
+    </nav>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div data-zh="© 2026 无常 / AnityaLab · 100% 本地浏览器解析 SARIF 2.1.0" data-en="© 2026 AnityaLab (无常) · 100% Offline SARIF 2.1.0 Viewer">© 2026 无常 / AnityaLab · 100% 本地浏览器解析 SARIF 2.1.0</div>
-      <div class="footer-links">
-        <a href="index.html" data-zh="返回工具箱首页" data-en="All Tools">返回工具箱首页</a>
-        <a href="https://github.com/AnityaLab/sarif_audit" target="_blank" rel="noopener noreferrer">sarif_audit</a>
-        <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多" data-en="Store">面包多</a>
+    <div class="container">
+      <div class="footer-ecosystem">
+        <p class="footer-ecosystem-title" data-zh="更多免费离线工具与 MIT 开源模板" data-en="More Free Offline Tools &amp; Starter Kits">更多免费离线工具与 MIT 开源模板</p>
+        <ul class="footer-kit-list">
+          <li>
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/tablecleaner-pro/" target="_blank" rel="noopener noreferrer">TableCleaner Pro (Firefox)</a>
+            <span class="footer-kit-sep">·</span>
+            <a href="https://mbd.pub/o/bread/YZaZm59xZA==" target="_blank" rel="noopener noreferrer" data-zh="Pro 离线授权" data-en="Pro License">Pro 离线授权</a>
+          </li>
+          <li><a href="https://github.com/AnityaLab/agent-rag-eval-starter" target="_blank" rel="noopener noreferrer">agent-rag-eval-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/dify-n8n-enterprise-workflows-starter" target="_blank" rel="noopener noreferrer">dify-n8n-enterprise-workflows-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/clinical-sci-plots-starter" target="_blank" rel="noopener noreferrer">clinical-sci-plots-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/excel-pdf-offline-toolbox-starter" target="_blank" rel="noopener noreferrer">excel-pdf-offline-toolbox-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/playwright-e2e-scaffolds-starter" target="_blank" rel="noopener noreferrer">playwright-e2e-scaffolds-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/sci-plot-templates-starter" target="_blank" rel="noopener noreferrer">sci-plot-templates-starter</a></li>
+          <li><a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="AnityaLab Pro 工具商店" data-en="AnityaLab Pro Storefront">AnityaLab Pro 工具商店</a></li>
+        </ul>
+      </div>
+      <div class="footer-inner">
+        <div data-zh="© 2026 无常 / AnityaLab · 100% 本地浏览器解析 SARIF 2.1.0" data-en="© 2026 AnityaLab (无常) · 100% Offline SARIF 2.1.0 Viewer">© 2026 无常 / AnityaLab · 100% 本地浏览器解析 SARIF 2.1.0</div>
+        <div class="footer-links">
+          <a href="index.html" data-zh="返回工具箱首页" data-en="All Tools">返回工具箱首页</a>
+          <a href="https://github.com/AnityaLab/sarif_audit" target="_blank" rel="noopener noreferrer">sarif_audit</a>
+          <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多" data-en="Store">面包多</a>
+        </div>
       </div>
     </div>
   </footer>

@@ -1,12 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow">
   <title>临床医学统计速算器（样本量 + 2×2 四格表卡方/Fisher/OR）| AnityaLab</title>
-  <meta name="description" content="免费离线临床医学与 SCI 科研统计速算器：两组率与两组均数样本量计算（α/检验效能/脱落率）、2×2 四格表 Pearson 卡方、Yates 校正、精确双侧 Fisher 检验、OR/RR 及 95% 置信区间。">
+  <meta name="description" content="免费 100% 离线临床医学与 SCI 科研统计速算器：两组率与两组均数样本量计算（α/检验效能/脱落率）、2×2 四格表 Pearson 卡方、Yates 校正、精确双侧 Fisher 检验、OR/RR 及 95% 置信区间，零病例数据上传。">
   <link rel="canonical" href="https://anityalab.github.io/anitya-tools/clinical-stat.html">
+  <meta property="og:site_name" content="AnityaLab Offline Tools">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="临床医学统计速算器（样本量 + 2×2 卡方/精确 Fisher/OR）| AnityaLab">
+  <meta property="og:description" content="专为临床课题设计与 SCI 论文修回打造的浏览器离线统计工具：两组率/均数样本量、卡方检验、精确双侧 Fisher、OR/RR 95% CI 与敏感度/特异度。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anityalab.github.io/anitya-tools/clinical-stat.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Clinical Biostatistics Calculator (Sample Size + 2x2 Table) | AnityaLab">
+  <meta name="twitter:description" content="100% offline clinical biostatistics calculator: two-proportion & two-mean sample size, 2x2 Chi-square, Yates correction, exact two-sided Fisher's test, and OR/RR 95% CI.">
+  <meta name="twitter:url" content="https://anityalab.github.io/anitya-tools/clinical-stat.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="assets/styles.css">
   <script type="application/ld+json">
@@ -14,9 +25,30 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Clinical Biostatistics Calculator — Sample Size & 2x2 Chi-Square / Fisher / OR",
+    "alternateName": "临床医学统计速算器（样本量 + 2×2 四格表）",
+    "description": "Free 100% offline browser-based clinical biostatistics calculator for two-proportion and two-mean sample size estimation (alpha, power, allocation ratio, dropout) and 2x2 contingency table Pearson Chi-square, Yates correction, exact two-sided Fisher's test, OR/RR 95% CI, and diagnostic metrics.",
     "url": "https://anityalab.github.io/anitya-tools/clinical-stat.html",
     "applicationCategory": "HealthApplication",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+    "operatingSystem": "All",
+    "browserRequirements": "Requires a modern HTML5 browser with JavaScript enabled; works 100% offline with zero patient data upload.",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "featureList": [
+      "2x2 contingency table Pearson Chi-square, Yates correction & exact two-sided Fisher test",
+      "Odds Ratio (OR) and Relative Risk (RR) with 95% confidence intervals",
+      "Sensitivity, specificity, PPV, NPV, and diagnostic accuracy",
+      "Two-proportion & two-mean clinical trial sample size with dropout adjustment"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Zhiyang Guo (AnityaLab / 无常)",
+      "url": "https://anitya.fun"
+    }
   }
   </script>
 </head>
@@ -224,23 +256,52 @@
 
     <section class="cta-banner">
       <div>
-        <h3 data-zh="需要一键出图的 SCI 临床科研 R/Python 脚本包（KM 生存曲线 / 森林图 / 列线图 / ROC / Table 1）？" data-en="Need Ready-to-Publish Clinical SCI Plotting Scripts (KM / Forest / Nomogram / ROC / Table 1)?">需要一键出图的 SCI 临床科研 R/Python 脚本包（KM 生存曲线 / 森林图 / 列线图 / ROC / Table 1）？</h3>
-        <p data-zh="AnityaLab「临床 SCI 15 套高频科研出图脚本包」现已上线面包多（¥79 即买即用），替换 CSV 一键导出 600 DPI 期刊级矢量图，也可在 anitya.fun 咨询 1 对 1 临床数据可视化代绘。" data-en="Get AnityaLab's 15-script Clinical SCI Plotting Pack (¥79 instant download on Mianbaoduo) — swap your CSV to export 600 DPI publication-grade vector figures.">AnityaLab「临床 SCI 15 套高频科研出图脚本包」现已上线面包多（¥79 即买即用），替换 CSV 一键导出 600 DPI 期刊级矢量图，也可在 anitya.fun 咨询 1 对 1 临床数据可视化代绘。</p>
+        <h2 data-zh="需要一键出图的 SCI 临床科研 R/Python 脚本包（KM 生存曲线 / 森林图 / 列线图 / ROC / Table 1）？" data-en="Need Ready-to-Publish Clinical SCI Plotting Scripts (KM / Forest / Nomogram / ROC / Table 1)?">需要一键出图的 SCI 临床科研 R/Python 脚本包（KM 生存曲线 / 森林图 / 列线图 / ROC / Table 1）？</h2>
+        <p data-zh="AnityaLab「临床 SCI 15 套高频科研出图脚本包」现已上线面包多（¥79 即买即用），替换 CSV 一键导出 600 DPI 期刊级矢量图，也可先试用免费 MIT 开源模板 clinical-sci-plots-starter。" data-en="Get AnityaLab's 15-script Clinical SCI Plotting Pack (¥79 instant download on Mianbaoduo) — swap your CSV to export 600 DPI vector figures, or try the free MIT starter repo first.">AnityaLab「临床 SCI 15 套高频科研出图脚本包」现已上线面包多（¥79 即买即用），替换 CSV 一键导出 600 DPI 期刊级矢量图，也可先试用免费 MIT 开源模板 clinical-sci-plots-starter。</p>
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://mbd.pub/o/bread/YZaZm55xaw==" target="_blank" rel="noopener noreferrer" data-zh="¥79 获取临床 SCI 15 脚本包" data-en="Get Clinical SCI 15-Script Pack (¥79)">¥79 获取临床 SCI 15 脚本包</a>
+        <a class="btn" href="https://github.com/AnityaLab/clinical-sci-plots-starter" target="_blank" rel="noopener noreferrer" data-zh="免费 MIT 绘图模板" data-en="Free MIT Starter Repo">免费 MIT 绘图模板</a>
         <a class="btn" href="https://anitya.fun" target="_blank" rel="noopener noreferrer" data-zh="定制科研绘图服务" data-en="Custom Plotting Service">定制科研绘图服务</a>
       </div>
     </section>
+
+    <nav class="tool-crosslinks" aria-label="Switch offline tool">
+      <span class="tool-crosslinks-label" data-zh="离线工具直达：" data-en="Offline Toolkit:">离线工具直达：</span>
+      <a href="index.html" data-zh="工具箱首页" data-en="Hub">工具箱首页</a>
+      <a href="pcb-calc.html" data-zh="PCB 阻抗 / IPC-2152" data-en="PCB &amp; IPC-2152">PCB 阻抗 / IPC-2152</a>
+      <a href="clinical-stat.html" aria-current="page" data-zh="临床医学统计" data-en="Clinical Stat">临床医学统计</a>
+      <a href="docker-audit.html" data-zh="Docker 安全体检" data-en="Docker Audit">Docker 安全体检</a>
+      <a href="sarif-viewer.html" data-zh="SARIF 2.1.0 查看器" data-en="SARIF Viewer">SARIF 2.1.0 查看器</a>
+    </nav>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div data-zh="© 2026 无常 / AnityaLab · 100% 浏览器离线计算，零病例数据上传" data-en="© 2026 AnityaLab (无常) · 100% Offline, Zero Patient Data Upload">© 2026 无常 / AnityaLab · 100% 浏览器离线计算，零病例数据上传</div>
-      <div class="footer-links">
-        <a href="index.html" data-zh="返回工具箱首页" data-en="All Tools">返回工具箱首页</a>
-        <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多小店" data-en="Store">面包多小店</a>
-        <a href="https://anitya.fun" target="_blank" rel="noopener noreferrer">anitya.fun</a>
+    <div class="container">
+      <div class="footer-ecosystem">
+        <p class="footer-ecosystem-title" data-zh="更多免费离线工具与 MIT 开源模板" data-en="More Free Offline Tools &amp; Starter Kits">更多免费离线工具与 MIT 开源模板</p>
+        <ul class="footer-kit-list">
+          <li>
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/tablecleaner-pro/" target="_blank" rel="noopener noreferrer">TableCleaner Pro (Firefox)</a>
+            <span class="footer-kit-sep">·</span>
+            <a href="https://mbd.pub/o/bread/YZaZm59xZA==" target="_blank" rel="noopener noreferrer" data-zh="Pro 离线授权" data-en="Pro License">Pro 离线授权</a>
+          </li>
+          <li><a href="https://github.com/AnityaLab/agent-rag-eval-starter" target="_blank" rel="noopener noreferrer">agent-rag-eval-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/dify-n8n-enterprise-workflows-starter" target="_blank" rel="noopener noreferrer">dify-n8n-enterprise-workflows-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/clinical-sci-plots-starter" target="_blank" rel="noopener noreferrer">clinical-sci-plots-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/excel-pdf-offline-toolbox-starter" target="_blank" rel="noopener noreferrer">excel-pdf-offline-toolbox-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/playwright-e2e-scaffolds-starter" target="_blank" rel="noopener noreferrer">playwright-e2e-scaffolds-starter</a></li>
+          <li><a href="https://github.com/AnityaLab/sci-plot-templates-starter" target="_blank" rel="noopener noreferrer">sci-plot-templates-starter</a></li>
+          <li><a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="AnityaLab Pro 工具商店" data-en="AnityaLab Pro Storefront">AnityaLab Pro 工具商店</a></li>
+        </ul>
+      </div>
+      <div class="footer-inner">
+        <div data-zh="© 2026 无常 / AnityaLab · 100% 浏览器离线计算，零病例数据上传" data-en="© 2026 AnityaLab (无常) · 100% Offline, Zero Patient Data Upload">© 2026 无常 / AnityaLab · 100% 浏览器离线计算，零病例数据上传</div>
+        <div class="footer-links">
+          <a href="index.html" data-zh="返回工具箱首页" data-en="All Tools">返回工具箱首页</a>
+          <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多小店" data-en="Store">面包多小店</a>
+          <a href="https://anitya.fun" target="_blank" rel="noopener noreferrer">anitya.fun</a>
+        </div>
       </div>
     </div>
   </footer>
