@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow">
+  <title>AnityaLab Pro Offline Toolkits | 0%-Fee Base &amp; Solana USDC Checkout</title>
+  <meta name="description" content="100% offline engineering software &amp; automation kits by Zhiyang Guo / AnityaLab: TableCleaner Pro ($12), AI Agent &amp; RAG 12-Script Eval Kit ($29), and DevSecOps &amp; QA Offline Bundle ($19). Instant 0%-fee Base &amp; Solana USDC checkout or RMB Mianbaoduo.">
+  <link rel="canonical" href="https://anityalab.github.io/anitya-tools/pro.html">
+  <meta property="og:site_name" content="AnityaLab Offline Tools">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="AnityaLab Pro Offline Toolkits — Zero Cloud, 0%-Fee USDC Checkout">
+  <meta property="og:description" content="Offline Ed25519 browser extension license ($12), AI Agent &amp; RAG 12-Script CI Kit ($29), and DevSecOps Playwright + Docker/SARIF Bundle ($19). Pay with 0%-fee Base/Solana USDC or RMB WeChat/Alipay.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anityalab.github.io/anitya-tools/pro.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AnityaLab Pro Offline Engineering Toolkits ($12-$29)">
+  <meta name="twitter:description" content="One-time offline engineering kits: TableCleaner Pro, AI Agent &amp; RAG 12-Script Eval Kit, and DevSecOps Playwright + Docker/SARIF Bundle. 0%-fee Base &amp; Solana USDC live.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    /* Storefront-specific additions (100% zero-CDN, compatible with assets/styles.css) */
+    .pro-hero {
+      padding-block: 1.5rem 1.75rem;
+      max-width: 880px;
+    }
+    .rail-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .rail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      max-width: 100%;
+    }
+    .rail-pill .dot-ok {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--ok);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .rail-pill .dot-soon {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--warn);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: 1.35rem;
+      margin-top: 1.25rem;
+    }
+    .product-card {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+    .product-card > img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      background: #0b1120;
+    }
+    .product-body {
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+    .product-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .product-head h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.3;
+    }
+    .price-badge {
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .price-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .feature-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      font-size: 0.89rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .feature-list li strong {
+      color: var(--text);
+    }
+    .product-footer {
+      padding: 1rem 1.35rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .checkout-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .card-soon-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.44rem 0.72rem;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .sub-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      padding-top: 0.2rem;
+    }
+    .sub-links a {
+      font-weight: 600;
+    }
+    .section-block {
+      margin-top: 2.25rem;
+    }
+    .section-block h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.32rem;
+    }
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 1rem;
+    }
+    .ext-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .ext-card h3 {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+    .ext-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 1rem;
+    }
+    .policy-grid h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+    .policy-grid p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .direct-rail-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+    .wallet-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .wallet-card h3 {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+    .wallet-meta {
+      font-size: 0.77rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    /* Native Modal Dialog — Modern Web Guidance compliant */
+    dialog.usdc-dialog {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0;
+      width: min(560px, calc(100% - 2rem));
+      max-height: min(90dvh, 760px);
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+    }
+    dialog.usdc-dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog.usdc-dialog::backdrop {
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 1.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .dialog-head h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+    .dialog-body {
+      padding: 1.2rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      overflow-y: auto;
+    }
+    .net-tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .net-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 0.4rem 0.78rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .net-tab[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .copy-box code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      word-break: break-all;
+      color: var(--text);
+    }
+    .copy-btn-sm {
+      min-inline-size: 64px;
+      min-block-size: 32px;
+      flex-shrink: 0;
+    }
+    .step-ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .step-ol strong {
+      color: var(--text);
+    }
+
+    /* Responsive table stacked fallback per Modern Web Guidance */
+    @container (width < 600px) {
+      table.rail-table,
+      table.rail-table thead,
+      table.rail-table tbody,
+      table.rail-table tr,
+      table.rail-table th,
+      table.rail-table td {
+        display: block;
+      }
+      table.rail-table thead {
+        display: none;
+      }
+      table.rail-table tr {
+        margin-block-end: 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      table.rail-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--surface-alt);
+      }
+      table.rail-table td:nth-child(2)::before {
+        content: "Methods: ";
+        font-weight: 700;
+      }
+      table.rail-table td:nth-child(3)::before {
+        content: "Delivery: ";
+        font-weight: 700;
+      }
+      table.rail-table td:nth-child(4)::before {
+        content: "Best For: ";
+        font-weight: 700;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "AnityaLab Pro Offline Engineering Toolkits",
+    "url": "https://anityalab.github.io/anitya-tools/pro.html",
+    "author": {
+      "@type": "Person",
+      "name": "Zhiyang Guo (AnityaLab)",
+      "url": "https://anitya.fun"
+    },
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "TableCleaner Pro — Offline Ed25519 License Key",
+          "applicationCategory": "BrowserApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "12", "priceCurrency": "USD" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "AI Agent & RAG Deterministic Regression & Guardrails 12-Script Kit",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "29", "priceCurrency": "USD" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "DevSecOps & QA Offline Automation Bundle (Playwright E2E + Docker/SARIF)",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "19", "priceCurrency": "USD" }
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span data-en="AnityaLab Offline Tools" data-zh="AnityaLab 离线工具箱">AnityaLab Offline Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" data-en="Home" data-zh="首页">Home</a>
+        <a href="pcb-calc.html" data-en="PCB &amp; IPC-2152" data-zh="PCB阻抗/温升">PCB &amp; IPC-2152</a>
+        <a href="clinical-stat.html" data-en="Clinical Stat" data-zh="临床统计">Clinical Stat</a>
+        <a href="docker-audit.html" data-en="Docker Audit" data-zh="Docker体检">Docker Audit</a>
+        <a href="sarif-viewer.html" data-en="SARIF Viewer" data-zh="SARIF查看器">SARIF Viewer</a>
+        <a href="pro.html" aria-current="page" data-en="Pro Kits" data-zh="Pro 付费工具包">Pro Kits</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Toggle color theme">☾</button>
+        <button type="button" id="lang-toggle" class="ctrl-btn" aria-label="Switch language">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="pro-hero">
+      <span class="eyebrow" data-en="One-Time Purchase · 100% Offline · Zero Subscriptions" data-zh="一次买断 · 100% 本地离线 · 零订阅制">One-Time Purchase · 100% Offline · Zero Subscriptions</span>
+      <h1 data-en="Production-Ready Offline Toolkits for Engineers, AI Teams &amp; AppSec" data-zh="面向开发者、AI 团队与安全研发的离线工程工具包">Production-Ready Offline Toolkits for Engineers, AI Teams &amp; AppSec</h1>
+      <p class="lead" data-en="Built by Zhiyang Guo / AnityaLab. Every Ed25519 license key, Python CI script, and browser auditor runs strictly on your own machine or CI runner with zero cloud lock-in and zero telemetry. Pay instantly via 0%-fee Base/Solana USDC or RMB WeChat/Alipay." data-zh="由无常 / AnityaLab 打造。所有离线 Ed25519 授权密钥、Python CI 脚手架与浏览器审计工具均在本地运行，零云端绑定、零埋点。现已开放 0 手续费 Base/Solana 链上 USDC 直接支付及国内面包多微信/支付宝。">Built by Zhiyang Guo / AnityaLab. Every Ed25519 license key, Python CI script, and browser auditor runs strictly on your own machine or CI runner with zero cloud lock-in and zero telemetry. Pay instantly via 0%-fee Base/Solana USDC or RMB WeChat/Alipay.</p>
+
+      <div class="rail-pills" aria-label="Supported payment rails">
+        <span class="rail-pill"><span class="dot-ok" aria-hidden="true"></span>Live: On-Chain USDC (Base / Solana · 0% Fee)</span>
+        <span class="rail-pill"><span class="dot-ok" aria-hidden="true"></span>Live: RMB WeChat Pay / Alipay (Mianbaoduo)</span>
+        <span class="rail-pill"><span class="dot-soon" aria-hidden="true"></span>USD Card / PayPal Checkout: Coming Soon</span>
+      </div>
+    </section>
+
+    <section class="product-grid" aria-label="Pro digital products">
+      <!-- EN-1: TableCleaner Pro -->
+      <article class="card product-card" id="product-en1">
+        <img src="assets/cover_1280x720_en1_tablecleaner_pro.png" width="1280" height="720" alt="TableCleaner Pro Offline Ed25519 License Key product overview">
+        <div class="product-body">
+          <span class="tool-tag" data-en="Browser Extension · Manifest V3" data-zh="浏览器扩展 · Manifest V3">Browser Extension · Manifest V3</span>
+          <div class="product-head">
+            <h2>TableCleaner Pro — Offline Ed25519 License</h2>
+            <div>
+              <span class="price-badge">$12</span>
+              <span class="price-note">USDC / once</span>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li><strong>Multi-Table Batch Merge &amp; Dedupe:</strong> Combine grouped HTML tables by header alignment in 1 click.</li>
+            <li><strong>Regex Filter &amp; PII Redaction:</strong> Drop noise columns and auto-mask phones/emails to <code>[REDACTED]</code> before export.</li>
+            <li><strong>Native Multi-Sheet <code>.xlsx</code>:</strong> Generate multi-worksheet Excel workbooks 100% offline in browser memory.</li>
+            <li><strong>True Ed25519 Offline Key:</strong> <code>TCPRO1</code> key verified locally via WebCrypto — zero license server, zero <code>&lt;all_urls&gt;</code>.</li>
+          </ul>
+        </div>
+        <footer class="product-footer">
+          <div class="checkout-stack">
+            <button type="button" class="btn btn-primary" data-open-usdc="en1">Pay 12 USDC (Base / Solana · 0% Fee)</button>
+            <div class="card-soon-pill">USD Card — Coming Soon (Pay instantly with 0%-fee USDC or RMB)</div>
+          </div>
+          <div class="sub-links">
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/tablecleaner-pro/" target="_blank" rel="noopener noreferrer">Firefox AMO Free →</a>
+            <a href="https://mbd.pub/o/bread/YZaZm59xZA==" target="_blank" rel="noopener noreferrer">RMB (面包多)</a>
+          </div>
+        </footer>
+      </article>
+
+      <!-- EN-2: AI Agent & RAG 12-Script Eval Kit -->
+      <article class="card product-card" id="product-en2">
+        <img src="assets/cover_1280x720_en2_agent_rag_eval_kit.png" width="1280" height="720" alt="AI Agent and RAG Deterministic Regression and Guardrails 12-Script Kit overview">
+        <div class="product-body">
+          <span class="tool-tag" data-en="AI Engineering · Python 3.9+ CI" data-zh="AI 工程 · Python 3.9+ 门禁">AI Engineering · Python 3.9+ CI</span>
+          <div class="product-head">
+            <h2>AI Agent &amp; RAG 12-Script Eval &amp; Guardrails Kit</h2>
+            <div>
+              <span class="price-badge">$29</span>
+              <span class="price-note">USDC / once</span>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li><strong>Zero LLM API Keys Needed:</strong> Verifies <code>12/12 PASS</code> offline in &lt;10s — ideal for GitHub Actions &amp; air-gapped CI.</li>
+            <li><strong>RAG + 36 Red-Team Injection Gates:</strong> Citation grounding, bilingual BM25/MRR/NDCG, 36 obfuscated attacks + 8 benign controls.</li>
+            <li><strong>Runtime Guardrails:</strong> Pydantic v2 strict tool allowlist, SQLite C-authorizer read-only SQL sandbox, PII egress redactor &amp; ping-pong loop breaker.</li>
+            <li><strong>Audit &amp; Reporting:</strong> HMAC-SHA256 SQLite ledger, P50/P95 cost/latency SLA gate, zero-CDN HTML board, JUnit XML &amp; PR summary.</li>
+          </ul>
+        </div>
+        <footer class="product-footer">
+          <div class="checkout-stack">
+            <button type="button" class="btn btn-primary" data-open-usdc="en2">Pay 29 USDC (Base / Solana · 0% Fee)</button>
+            <div class="card-soon-pill">USD Card — Coming Soon (Pay instantly with 0%-fee USDC or RMB)</div>
+          </div>
+          <div class="sub-links">
+            <a href="https://github.com/AnityaLab/agent-rag-eval-starter" target="_blank" rel="noopener noreferrer">Free MIT Starter →</a>
+            <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer">RMB (面包多)</a>
+          </div>
+        </footer>
+      </article>
+
+      <!-- EN-3: DevSecOps & QA Offline Automation Bundle -->
+      <article class="card product-card" id="product-en3">
+        <img src="assets/cover_1280x720_en3_devsecops_qa_bundle.png" width="1280" height="720" alt="DevSecOps and QA Offline Automation Bundle Playwright and Docker SARIF overview">
+        <div class="product-body">
+          <span class="tool-tag" data-en="DevSecOps + QA · Playwright &amp; AppSec" data-zh="DevSecOps + 测试自动化">DevSecOps + QA · Playwright &amp; AppSec</span>
+          <div class="product-head">
+            <h2>DevSecOps &amp; QA Offline Automation Bundle</h2>
+            <div>
+              <span class="price-badge">$19</span>
+              <span class="price-note">USDC / once</span>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li><strong>12 Offline Playwright E2E Scaffolds:</strong> Smoke gates, auth <code>storage_state</code> reuse, route mocks, A4 PDF evidence, 3-viewport audits, pixel diffs &amp; JUnit CI.</li>
+            <li><strong>Bundled Local Demo Server:</strong> Zero-dep <code>local_demo_site.py</code> verifies all 12 scripts offline before targeting your staging apps.</li>
+            <li><strong>Offline Docker Compose Auditor:</strong> Zero-CDN browser tool auditing <code>DCK-001..006</code> (exposed DBs, privileged mode, weak secrets, internal networks).</li>
+            <li><strong>Offline SARIF 2.1.0 Viewer:</strong> Triage Semgrep, CodeQL &amp; Trivy reports locally with BOM CSV &amp; Markdown export.</li>
+          </ul>
+        </div>
+        <footer class="product-footer">
+          <div class="checkout-stack">
+            <button type="button" class="btn btn-primary" data-open-usdc="en3">Pay 19 USDC (Base / Solana · 0% Fee)</button>
+            <div class="card-soon-pill">USD Card — Coming Soon (Pay instantly with 0%-fee USDC or RMB)</div>
+          </div>
+          <div class="sub-links">
+            <a href="https://github.com/AnityaLab/playwright-e2e-scaffolds-starter" target="_blank" rel="noopener noreferrer">Free MIT Starter →</a>
+            <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer">RMB (面包多)</a>
+          </div>
+        </footer>
+      </article>
+    </section>
+
+    <section class="section-block" aria-label="Direct USDC receiving addresses">
+      <h2 data-en="Verified 0%-Fee On-Chain USDC Receiving Addresses" data-zh="已验证 0 手续费链上 USDC 收款地址">Verified 0%-Fee On-Chain USDC Receiving Addresses</h2>
+      <p class="lead" style="font-size:0.94rem;">Click any <strong>Pay USDC</strong> button above for an interactive checkout dialog with exact SKU &amp; pre-filled email receipt, or copy our official receiving addresses directly below.</p>
+      <div class="direct-rail-box">
+        <article class="card wallet-card">
+          <h3>Base Mainnet (EVM Chain ID 8453) — Native USDC</h3>
+          <div class="copy-box">
+            <code id="inline-base-wallet">0xde07e82562d37aD8C3f50281b841F118895C0955</code>
+            <span class="copy-wrap">
+              <button type="button" class="btn btn-sm copy-btn-sm" command="--copy" commandfor="inline-base-wallet" aria-label="Copy Base EVM USDC receiving address">Copy</button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+          <div class="wallet-meta">Base USDC Contract: <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code> · Gas ~$0.001 · ~2s finality</div>
+        </article>
+        <article class="card wallet-card">
+          <h3>Solana Mainnet (SPL) — Native USDC</h3>
+          <div class="copy-box">
+            <code id="inline-solana-wallet">8oN2xdZYapb3bYgwty2dDvUpiD66nHbza5fKSKVSnQ79</code>
+            <span class="copy-wrap">
+              <button type="button" class="btn btn-sm copy-btn-sm" command="--copy" commandfor="inline-solana-wallet" aria-label="Copy Solana SPL USDC receiving address">Copy</button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+          <div class="wallet-meta">Solana USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code> · Gas ~$0.001 · ~1s finality</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="Free Official Store Extensions">
+      <h2 data-en="Try Our Free Official Store Extensions First" data-zh="免费试用已上架官方商店的离线扩展">Try Our Free Official Store Extensions First</h2>
+      <div class="ext-grid">
+        <article class="card ext-card">
+          <span class="tool-tag">VS Code Marketplace · Free Offline</span>
+          <h3>Compose &amp; SARIF Offline Guard</h3>
+          <p>Real-time offline Docker Compose security diagnostics (<code>DCK-001..006</code>) and SARIF 2.1.0 report triage directly inside Visual Studio Code — zero cloud uploads, zero telemetry.</p>
+          <div class="btn-row">
+            <a class="btn btn-sm btn-primary" href="https://marketplace.visualstudio.com/items?itemName=anityalab.compose-sarif-offline-guard" target="_blank" rel="noopener noreferrer">Install from VS Code Marketplace →</a>
+          </div>
+        </article>
+        <article class="card ext-card">
+          <span class="tool-tag">Firefox Add-ons (AMO) · Free Base</span>
+          <h3>TableCleaner Pro (Browser Extension)</h3>
+          <p>Auto-detect HTML tables, hover-highlight, expand <code>rowspan</code>/<code>colspan</code>, normalize currency/percentages, and export Excel-safe UTF-8 BOM CSV &amp; Markdown 100% locally. Upgrade anytime with a $12 offline Ed25519 key.</p>
+          <div class="btn-row">
+            <a class="btn btn-sm btn-primary" href="https://addons.mozilla.org/en-US/firefox/addon/tablecleaner-pro/" target="_blank" rel="noopener noreferrer">Install on Firefox Add-ons →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 id="compare-caption" data-en="Payment Rails &amp; Delivery Comparison" data-zh="支付通道与交付方式对比">Payment Rails &amp; Delivery Comparison</h2>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="compare-caption">
+        <table class="data-table rail-table">
+          <thead>
+            <tr>
+              <th scope="col">Payment Rail</th>
+              <th scope="col">Accepted Methods</th>
+              <th scope="col">Delivery Speed</th>
+              <th scope="col">Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">On-Chain USDC (Live · 0% Fee)</th>
+              <td>Native USDC on Base (<code>0x8335...2913</code>) or Solana (<code>EPjFWd...TDt1v</code>)</td>
+              <td>Email delivery of Ed25519 key / private ZIP link within 1–12h after Tx hash confirmation</td>
+              <td>Global developers, Web3 engineers, privacy-first buyers (zero platform markup)</td>
+            </tr>
+            <tr>
+              <th scope="row">RMB Domestic (Live · Mianbaoduo)</th>
+              <td>WeChat Pay &amp; Alipay via <code>mbd.pub</code></td>
+              <td>Instant automated delivery on <code>mbd.pub</code></td>
+              <td>Mainland China developers &amp; research teams</td>
+            </tr>
+            <tr>
+              <th scope="row">USD Card / PayPal (Coming Soon)</th>
+              <td>Visa, Mastercard, Apple Pay, PayPal (Merchant of Record)</td>
+              <td>Instant automated ZIP download &amp; receipt once live (use USDC or RMB meanwhile)</td>
+              <td>Corporate expense cards &amp; card-only buyers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="Policies and Trust">
+      <h2 data-en="Licensing, Privacy &amp; Refund Policy" data-zh="授权、隐私与退款说明">Licensing, Privacy &amp; Refund Policy</h2>
+      <div class="policy-grid">
+        <article class="card">
+          <h3>Commercial &amp; Team License</h3>
+          <p>One-time purchase grants perpetual personal, commercial, and internal enterprise use across unlimited projects and CI pipelines. Reselling the unmodified archive is not permitted.</p>
+        </article>
+        <article class="card">
+          <h3>100% Offline &amp; Zero Telemetry</h3>
+          <p>All tools, scripts, and Ed25519 license verifications execute strictly locally on your machine. AnityaLab collects zero analytics, zero code paths, and zero webpage data.</p>
+        </article>
+        <article class="card">
+          <h3>Transparent Refund Guarantee</h3>
+          <p>Test our free Firefox Add-on, VS Code extension, and MIT GitHub starter repositories first. Because downloadable source kits and offline cryptographic keys cannot be revoked, sales are final upon delivery — unless a documented bug on a supported environment cannot be resolved within 7 days (full refund via <a href="mailto:guoxiaoxiaoyu@gmail.com">guoxiaoxiaoyu@gmail.com</a>).</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-label="Try free tools first">
+      <div>
+        <h2>Want to inspect code quality before purchasing?</h2>
+        <p>Try our 4 free zero-backend browser calculators right here on AnityaLab Tools, install TableCleaner Pro or Compose &amp; SARIF Offline Guard, or audit our MIT starter kits on GitHub.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="index.html">Open 4 Free Web Tools</a>
+        <a class="btn" href="https://github.com/AnityaLab" target="_blank" rel="noopener noreferrer">GitHub · AnityaLab</a>
+        <a class="btn" href="https://anitya.fun" target="_blank" rel="noopener noreferrer">anitya.fun</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native <dialog> On-Chain USDC Checkout Modal (Zero-Backend, Zero-CDN) -->
+  <dialog id="usdc-modal" class="usdc-dialog" closedby="any" aria-labelledby="usdc-modal-title">
+    <div class="dialog-head">
+      <h1 id="usdc-modal-title">On-Chain USDC Checkout (0% Platform Fee)</h1>
+      <form method="dialog">
+        <button type="submit" class="ctrl-btn" aria-label="Close USDC checkout dialog">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div>
+        <strong id="usdc-product-name">Product</strong>
+        <div style="font-size:0.86rem;color:var(--muted);margin-top:0.15rem;">
+          SKU: <code id="usdc-sku">ANITYA-EN-01</code> · Exact Amount: <strong id="usdc-amount-inline">12 USDC</strong>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:0.4rem;">1. Select Low-Fee Network</div>
+        <div class="net-tabs" role="group" aria-label="Choose USDC network">
+          <button type="button" class="net-tab" data-net="base" aria-pressed="true">Base (~$0.001 gas)</button>
+          <button type="button" class="net-tab" data-net="solana" aria-pressed="false">Solana (~$0.001 gas)</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:0.35rem;">2. Send Exact Native USDC Amount</div>
+        <div class="copy-box">
+          <code id="usdc-amount-val">12.00 USDC</code>
+          <span class="copy-wrap">
+            <button type="button" class="btn btn-sm copy-btn-sm" command="--copy" commandfor="usdc-amount-val" aria-label="Copy exact USDC amount">Copy</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:0.35rem;">3. Receiving Address (<span id="usdc-net-label">Base Mainnet (Chain ID 8453)</span>)</div>
+        <div class="copy-box">
+          <code id="usdc-wallet-val">0xde07e82562d37aD8C3f50281b841F118895C0955</code>
+          <span class="copy-wrap">
+            <button type="button" class="btn btn-sm copy-btn-sm" command="--copy" commandfor="usdc-wallet-val" aria-label="Copy USDC receiving wallet address">Copy</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);margin-top:0.35rem;word-break:break-all;">
+          Official USDC Contract/Mint: <code id="usdc-contract-val">0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:0.35rem;">4. Claim Delivery (Ed25519 Key / Private ZIP Link)</div>
+        <ol class="step-ol">
+          <li>Send the exact native <strong>USDC</strong> amount on <strong>Base</strong> or <strong>Solana</strong> above.</li>
+          <li>Copy your transaction hash (TxID) from MetaMask, Coinbase Wallet, Rabby, or Phantom.</li>
+          <li>Click below to email your Tx Hash + SKU to <strong>guoxiaoxiaoyu@gmail.com</strong> — verified on BaseScan/Solscan and fulfilled within <strong>1–12 hours</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="btn-row" style="justify-content:space-between;padding-top:0.35rem;">
+        <a id="usdc-mailto-btn" class="btn btn-primary" href="mailto:guoxiaoxiaoyu@gmail.com">Send Tx Hash &amp; Claim Order →</a>
+        <form method="dialog">
+          <button type="submit" class="btn">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Zhiyang Guo / AnityaLab · 100% Offline Engineering Toolkits · <a href="mailto:guoxiaoxiaoyu@gmail.com">guoxiaoxiaoyu@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="index.html">Free Tools Hub</a>
+        <a href="https://anitya.fun" target="_blank" rel="noopener noreferrer">anitya.fun</a>
+        <a href="https://github.com/AnityaLab" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer">Mianbaoduo (RMB)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Default new visitors on pro.html to English before shared common.js initializes
+    (() => {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (!q && !localStorage.getItem('anitya_tools_lang')) {
+        localStorage.setItem('anitya_tools_lang', 'en');
+      }
+    })();
+  </script>
+  <script src="assets/common.js"></script>
+  <script>
+    const STORE_CONFIG = {
+      contactEmail: 'guoxiaoxiaoyu@gmail.com',
+      products: {
+        en1: {
+          sku: 'ANITYA-EN-01',
+          name: 'TableCleaner Pro — Offline Ed25519 License Key',
+          usdPrice: 12,
+        },
+        en2: {
+          sku: 'ANITYA-EN-02',
+          name: 'AI Agent & RAG 12-Script Eval & Guardrails Kit',
+          usdPrice: 29,
+        },
+        en3: {
+          sku: 'ANITYA-EN-03',
+          name: 'DevSecOps & QA Offline Automation Bundle',
+          usdPrice: 19,
+        },
+      },
+      usdcNetworks: {
+        base: {
+          label: 'Base Mainnet (Chain ID 8453)',
+          wallet: '0xde07e82562d37aD8C3f50281b841F118895C0955',
+          contract: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+        },
+        solana: {
+          label: 'Solana Mainnet (SPL USDC)',
+          wallet: '8oN2xdZYapb3bYgwty2dDvUpiD66nHbza5fKSKVSnQ79',
+          contract: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+        },
+      },
+    };
+
+    (() => {
+      const dialog = document.getElementById('usdc-modal');
+      let activeProductKey = 'en1';
+      let activeNetKey = 'base';
+
+      function renderUsdcModal() {
+        const prod = STORE_CONFIG.products[activeProductKey];
+        const net = STORE_CONFIG.usdcNetworks[activeNetKey];
+        if (!prod || !net) return;
+
+        document.getElementById('usdc-product-name').textContent = prod.name;
+        document.getElementById('usdc-sku').textContent = prod.sku;
+        document.getElementById('usdc-amount-inline').textContent = `${prod.usdPrice} USDC`;
+        document.getElementById('usdc-amount-val').textContent = `${prod.usdPrice}.00 USDC`;
+        document.getElementById('usdc-net-label').textContent = net.label;
+        document.getElementById('usdc-wallet-val').textContent = net.wallet;
+        document.getElementById('usdc-contract-val').textContent = net.contract;
+
+        document.querySelectorAll('.net-tab').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-net') === activeNetKey ? 'true' : 'false');
+        });
+
+        const subject = encodeURIComponent(`[AnityaLab USDC Order] ${prod.sku} — ${prod.usdPrice} USDC (${activeNetKey.toUpperCase()})`);
+        const body = encodeURIComponent(
+          `Hello AnityaLab,\n\n` +
+          `I have sent ${prod.usdPrice}.00 USDC for:\n` +
+          `- Product: ${prod.name} (${prod.sku})\n` +
+          `- Network: ${net.label}\n` +
+          `- Receiving Address: ${net.wallet}\n` +
+          `- Transaction Hash (TxID): <PASTE_TX_HASH_HERE>\n` +
+          `- Delivery Email: <YOUR_EMAIL_HERE>\n\n` +
+          `Please reply with my offline Ed25519 license key / private download link.\n`
+        );
+        document.getElementById('usdc-mailto-btn').setAttribute(
+          'href',
+          `mailto:${STORE_CONFIG.contactEmail}?subject=${subject}&body=${body}`
+        );
+      }
+
+      document.querySelectorAll('[data-open-usdc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeProductKey = btn.getAttribute('data-open-usdc') || 'en1';
+          renderUsdcModal();
+          dialog.showModal();
+        });
+      });
+
+      document.querySelectorAll('.net-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeNetKey = btn.getAttribute('data-net') || 'base';
+          renderUsdcModal();
+        });
+      });
+
+      // Fallback light-dismiss when <dialog closedby="any"> is unsupported (e.g. Safari)
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = outside(e, dialog);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e, dialog)) dialog.close();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
