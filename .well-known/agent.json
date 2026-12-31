@@ -1,0 +1,133 @@
+{
+  "name": "AnityaLab Deterministic Engineering & Security Agent",
+  "description": "Zero-dependency deterministic DevSecOps, Solana/Anchor SAST, SARIF 2.1.0 gating, secret redaction, and PCB impedance/IPC-2152 tools exposed via local MCP stdio and AnityaLab web/Pro workflows.",
+  "version": "0.1.0",
+  "url": "https://anityalab.github.io/anitya-tools/",
+  "documentationUrl": "https://anityalab.github.io/anitya-tools/llms.txt",
+  "proUrl": "https://anityalab.github.io/anitya-tools/pro.html",
+  "provider": {
+    "organization": "AnityaLab",
+    "maintainer": "Zhiyang Guo",
+    "url": "https://anityalab.github.io/anitya-tools/"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://anityalab.github.io/anitya-tools/",
+      "protocolBinding": "HTTPS+WEB",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://anityalab.github.io/anitya-tools/pro.html",
+      "protocolBinding": "HTTPS+PRO",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "extensions": [
+      {
+        "uri": "https://modelcontextprotocol.io/specification/2025-03-26",
+        "description": "Free zero-dependency local MCP server (anitya-mcp-server) over stdio",
+        "required": false
+      },
+      {
+        "uri": "https://www.x402.org/specs/v2",
+        "description": "HTTP 402 micropayments in Base and Solana USDC for batch audit endpoints",
+        "required": false
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "mcp": {
+    "package": "anitya-mcp",
+    "registryNamespace": "io.github.anityalab/anitya-mcp-server",
+    "transport": "stdio",
+    "runtime": "python3 >= 3.9 (stdlib only, zero third-party dependencies)",
+    "license": "Apache-2.0",
+    "pricing": "free",
+    "repository": "https://github.com/AnityaLab/anitya-mcp-server"
+  },
+  "x402": {
+    "x402Version": 2,
+    "portalUrl": "https://anityalab.github.io/anitya-tools/pro.html",
+    "freeEndpoints": [
+      { "method": "GET", "path": "/llms.txt", "url": "https://anityalab.github.io/anitya-tools/llms.txt" },
+      { "method": "GET", "path": "/.well-known/agent.json", "url": "https://anityalab.github.io/anitya-tools/.well-known/agent.json" }
+    ],
+    "paidEndpoints": [
+      {
+        "method": "POST",
+        "path": "/v1/pro/batch-audit",
+        "portalUrl": "https://anityalab.github.io/anitya-tools/pro.html",
+        "priceUsd": "0.05",
+        "atomicAmount": "50000",
+        "currency": "USDC",
+        "maxItemsPerBatch": 50,
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xde07e82562d37aD8C3f50281b841F118895C0955"
+          },
+          {
+            "scheme": "exact",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "payTo": "8oN2xdZYapb3bYgwty2dDvUpiD66nHbza5fKSKVSnQ79"
+          }
+        ]
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "audit_docker_compose",
+      "name": "Docker Compose Security Auditor",
+      "description": "Scores docker-compose.yml (0-100) and flags UFW 0.0.0.0 bypass, docker.sock mounts, privileged mode, dangerous capabilities, hardcoded secrets, and missing mem_limit/read_only/internal networks.",
+      "tags": ["docker", "devsecops", "compose", "ufw", "security"],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "validate_sarif_report",
+      "name": "SARIF 2.1.0 Validator & Baseline Diff Gate",
+      "description": "Validates SARIF 2.1.0 schema, counts findings by level/ruleId, and diffs against a baseline SARIF report for deterministic CI pass/fail decisions.",
+      "tags": ["sarif", "sast", "appsec", "ci-gate"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "calc_pcb_impedance_ipc2152",
+      "name": "PCB Impedance & IPC-2152 Current Solver",
+      "description": "Computes Hammerstad-Jensen microstrip and IPC-2141A stripline single-ended/differential impedance plus IPC-2152 trace width, temperature rise, and DC voltage drop.",
+      "tags": ["pcb", "hardware", "impedance", "ipc-2152", "electronics"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "scan_solana_anchor_code",
+      "name": "SolGuard-SARIF Solana/Anchor Static Scanner",
+      "description": "Scans Rust/Anchor and Token-2022 code against deterministic rules SOL-001 through SOL-018 and returns structured findings with severity counts.",
+      "tags": ["solana", "anchor", "token-2022", "rust", "web3-security"],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "redact_agent_secrets",
+      "name": "AI Agent Secret Egress Redactor",
+      "description": "Redacts Solana 64-byte keypair arrays, base58 private keys, BIP-39 mnemonics, RPC keys, OpenAI/Anthropic/AWS/GitHub/JWT/PEM/DB credentials with zero raw secrets echoed.",
+      "tags": ["secrets", "redaction", "dlp", "solana", "agent-safety"],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["application/json"]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# AnityaLab
+
+> Deterministic, offline-first engineering, hardware, clinical biostatistics, and DevSecOps tools by AnityaLab (Zhiyang Guo). Available as zero-backend browser apps, a zero-dependency local MCP server (`anitya-mcp-server`), and Pro / batch audit workflows.
+
+## Web Tools (100% Client-Side Offline)
+
+- [AnityaLab Tools Home](https://anityalab.github.io/anitya-tools/): Landing index for four zero-backend browser calculators and security analyzers.
+- [AnityaLab Pro & Batch Audits](https://anityalab.github.io/anitya-tools/pro.html): Pro capabilities, team CI packs, and batch security/hardware audit services.
+- [PCB Impedance & IPC-2152 Calculator](https://anityalab.github.io/anitya-tools/pcb-calc.html): Hammerstad-Jensen microstrip/stripline single-ended and differential impedance solver plus IPC-2152 trace width, temperature rise, and DC voltage drop.
+- [Docker Compose Security Auditor](https://anityalab.github.io/anitya-tools/docker-audit.html): Static YAML security checker for UFW `0.0.0.0` port bypass, `privileged: true`, `docker.sock` mounts, hardcoded secrets, missing memory limits, and network isolation.
+- [SARIF 2.1.0 Offline Viewer](https://anityalab.github.io/anitya-tools/sarif-viewer.html): Local browser viewer and CSV/Markdown exporter for Semgrep, CodeQL, Trivy, and SolGuard-SARIF reports.
+- [Clinical Biostatistics Calculator](https://anityalab.github.io/anitya-tools/clinical-stat.html): Sample size estimation (two proportions / two means) and 2x2 table Pearson Chi-square, Yates correction, exact Fisher test, and OR/RR with 95% CI.
+
+## Agent-First MCP Server (Free Local Stdio)
+
+- [anitya-mcp-server Repository](https://github.com/AnityaLab/anitya-mcp-server): Source repository for the zero-dependency Python 3 stdlib MCP server (`Apache-2.0`).
+- [AnityaLab GitHub](https://github.com/AnityaLab): Source repositories for `anitya-mcp-server`, `anitya-tools`, `solguard-sarif`, and offline security tools.
+- Local MCP Server (`anitya-mcp-server`, Python 3 stdlib only, zero pip dependencies, Apache-2.0): Exposes 5 deterministic read-only JSON tools over MCP JSON-RPC 2.0 stdio:
+  - `audit_docker_compose`: Scores a `docker-compose.yml` (0-100) and flags UFW `0.0.0.0` bypass, `docker.sock`, `privileged`, hardcoded secrets, missing `mem_limit`/`read_only`/`internal` networks.
+  - `validate_sarif_report`: Validates SARIF 2.1.0 schema, summarizes counts by `level` and `ruleId`, and diffs against a baseline report for deterministic CI gating.
+  - `calc_pcb_impedance_ipc2152`: Computes exact microstrip/stripline `z0_ohm`, `zdiff_ohm`, `trace_width_mil`, `trace_width_mm`, `temp_rise_c`, and `v_drop_mv`.
+  - `scan_solana_anchor_code`: Runs SolGuard-SARIF rules `SOL-001`..`SOL-018` on Solana Rust/Anchor/Token-2022 code snippets or local files.
+  - `redact_agent_secrets`: Deterministically redacts Solana 64-byte keypair arrays, base58 private keys, BIP-39 mnemonics, RPC keys, OpenAI/Anthropic/AWS/GitHub/JWT/PEM/DB credentials before LLM egress.
+
+## Agent-to-Agent & Pro Batch Discovery
+
+- [A2A Agent Card](https://anityalab.github.io/anitya-tools/.well-known/agent.json): Machine-readable A2A capability manifest listing local MCP tools and Pro/x402 batch endpoints.
+- [Pro & Batch Audit Portal](https://anityalab.github.io/anitya-tools/pro.html): Details for batch audits and on-chain USDC settlement.
+  - Protocol: Coinbase x402 v2 (`HTTP 402` + Base64 `PAYMENT-REQUIRED` header, `PAYMENT-SIGNATURE` retry header).
+  - Base Mainnet (`eip155:8453`) USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`): `0xde07e82562d37aD8C3f50281b841F118895C0955`
+  - Solana Mainnet (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`) USDC (`EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`): `8oN2xdZYapb3bYgwty2dDvUpiD66nHbza5fKSKVSnQ79`
