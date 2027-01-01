@@ -41,7 +41,7 @@ python3 -m http.server 8080
 
 - **Homepage / 官方主站**: [https://anitya.fun](https://anitya.fun)
 - **AnityaLab Store / 面包多工具小店**: [https://mbd.pub/o/anityalab](https://mbd.pub/o/anityalab)
-- **TableCleaner Pro Browser Extension**: [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/tablecleaner-pro/) · [Pro Offline License](https://mbd.pub/o/bread/YZaZm59xZA==)
+- **TableCleaner Pro Browser Extension**: [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/tablecleaner-pro/) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/biiplociipanncckflhokfbiofndlcdn) · [Pro Offline License](https://mbd.pub/o/bread/YZaZm59xZA==)
 - **Free MIT Starter Kits on GitHub / 免费 MIT 开源模板仓库**:
   - [agent-rag-eval-starter](https://github.com/AnityaLab/agent-rag-eval-starter) — Offline deterministic Python guardrails & evaluation for AI Agents & RAG
   - [dify-n8n-enterprise-workflows-starter](https://github.com/AnityaLab/dify-n8n-enterprise-workflows-starter) — Enterprise Dify (DSL 0.1.5) + n8n automation workflows starter
