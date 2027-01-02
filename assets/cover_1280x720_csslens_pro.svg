@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="CSSLens Pro - Live CSS, Font, Color, WCAG Contrast and Tailwind v4 Inspector">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#132a2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1140" cy="110" r="240" fill="#14b8a6" opacity="0.10"/>
+  <circle cx="140" cy="650" r="220" fill="#38bdf8" opacity="0.10"/>
+  <rect x="64" y="56" width="560" height="42" rx="21" fill="#1e293b" stroke="#14b8a6" stroke-opacity="0.55"/>
+  <text x="90" y="83" fill="#e2e8f0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="700">ANITYALAB · CHROME / EDGE / FIREFOX MV3 · 100% OFFLINE</text>
+  <text x="64" y="168" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="54" font-weight="800">CSSLens Pro</text>
+  <text x="64" y="220" fill="#cbd5e1" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="27" font-weight="600">Live CSS, Font, Color, WCAG Contrast &amp; Tailwind v4 Inspector</text>
+  <text x="64" y="264" fill="#94a3b8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20">Zero &lt;all_urls&gt; · Element Spacing Ruler · Design Tokens · Ed25519 Key (EXPRO4)</text>
+  <rect x="64" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="88" y="344" width="126" height="28" rx="14" fill="#14b8a6" fill-opacity="0.22"/>
+  <text x="104" y="363" fill="#14b8a6" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">FREE CORE</text>
+  <text x="88" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Inspect &amp; Copy CSS</text>
+  <text x="88" y="442" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Live hover box-model &amp; clean CSS</text>
+  <text x="88" y="474" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Page palette (HEX/RGB/OKLCH)</text>
+  <text x="88" y="506" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• WCAG 2.1 AA/AAA &amp; font audit</text>
+  <rect x="462" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+  <rect x="486" y="344" width="146" height="28" rx="14" fill="#10b981" fill-opacity="0.22"/>
+  <text x="502" y="363" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">PRO · $12 ONCE</text>
+  <text x="486" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Tailwind v4 &amp; Tokens</text>
+  <text x="486" y="442" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Computed CSS to Tailwind v4/JSX</text>
+  <text x="486" y="474" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• A-&gt;B spacing ruler (px &amp; rem)</text>
+  <text x="486" y="506" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• @theme, DTCG JSON &amp; SVG extract</text>
+  <rect x="860" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="884" y="344" width="150" height="28" rx="14" fill="#38bdf8" fill-opacity="0.22"/>
+  <text x="900" y="363" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">MINIMAL MV3</text>
+  <text x="884" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Zero Subscriptions</text>
+  <text x="884" y="442" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• activeTab + scripting + storage</text>
+  <text x="884" y="474" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• 3 free local Pro trials built in</text>
+  <text x="884" y="506" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Offline Ed25519 key (EXPRO4)</text>
+  <rect x="64" y="596" width="1152" height="64" rx="14" fill="#1e293b" stroke="#334155"/>
+  <rect x="64" y="596" width="8" height="64" rx="4" fill="url(#accent)"/>
+  <text x="96" y="635" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="600">3 Free Local Pro Trials · Zero &lt;all_urls&gt; · $12 One-Time Offline Key · tools.anitya.fun/pro.html#ext4-en</text>
+</svg>

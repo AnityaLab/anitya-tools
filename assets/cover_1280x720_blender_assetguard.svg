@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="AssetGuard and BatchPrep Pro - Scene Hygiene Auditor, Deep Mesh Healer and Batch Exporter">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a140c"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1140" cy="110" r="240" fill="#f97316" opacity="0.10"/>
+  <circle cx="140" cy="650" r="220" fill="#38bdf8" opacity="0.10"/>
+  <rect x="64" y="56" width="560" height="42" rx="21" fill="#1e293b" stroke="#f97316" stroke-opacity="0.55"/>
+  <text x="90" y="83" fill="#e2e8f0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="700">ANITYALAB · BLENDER 4.2+ EXTENSION · ZERO NETWORK</text>
+  <text x="64" y="168" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="54" font-weight="800">AssetGuard &amp; BatchPrep Pro</text>
+  <text x="64" y="220" fill="#cbd5e1" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="27" font-weight="600">Scene Hygiene Auditor, Deep Mesh Healer &amp; Batch Exporter</text>
+  <text x="64" y="264" fill="#94a3b8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20">Unreal 5 · Unity · Godot 4 · Web GLB/FBX/OBJ · Ed25519 Key (BLPRO1)</text>
+  <rect x="64" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="88" y="344" width="126" height="28" rx="14" fill="#f97316" fill-opacity="0.22"/>
+  <text x="104" y="363" fill="#f97316" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">FREE CORE</text>
+  <text x="88" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">13-Check Hygiene Audit</text>
+  <text x="88" y="442" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Scale, normals, n-gons &amp; UVs</text>
+  <text x="88" y="474" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• 1-click safe fixes &amp; orphan purge</text>
+  <text x="88" y="506" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Readiness Score &amp; MD checklist</text>
+  <rect x="462" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#f97316" stroke-width="2"/>
+  <rect x="486" y="344" width="146" height="28" rx="14" fill="#10b981" fill-opacity="0.22"/>
+  <text x="502" y="363" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">PRO · $15 ONCE</text>
+  <text x="486" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Batch Export &amp; Heal</text>
+  <text x="486" y="442" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Unreal/Unity/Godot presets</text>
+  <text x="486" y="474" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• (0,0,0) origin reset + LOD0/1/2</text>
+  <text x="486" y="506" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Deep mesh heal &amp; texture relink</text>
+  <rect x="860" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="884" y="344" width="150" height="28" rx="14" fill="#38bdf8" fill-opacity="0.22"/>
+  <text x="900" y="363" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">PURE PYTHON</text>
+  <text x="884" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">GPL-3.0 · No Network</text>
+  <text x="884" y="442" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Pure Python 3.11+ (0 pip wheels)</text>
+  <text x="884" y="474" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• 3 free local Pro trials built in</text>
+  <text x="884" y="506" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Offline Ed25519 key (BLPRO1)</text>
+  <rect x="64" y="596" width="1152" height="64" rx="14" fill="#1e293b" stroke="#334155"/>
+  <rect x="64" y="596" width="8" height="64" rx="4" fill="url(#accent)"/>
+  <text x="96" y="635" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="600">3 Free Local Pro Trials · Zero Network Permission · $15 One-Time Offline Key · tools.anitya.fun/pro.html#blender-assetguard</text>
+</svg>
