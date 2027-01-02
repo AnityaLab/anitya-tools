@@ -22,8 +22,8 @@ export const STORAGE_KEYS = {
 };
 
 export const STORE_URLS = {
-  CREEM_USD: "https://tools.anitya.fun/metascrub/#pro-usd",
-  EARLY_BIRD_CN: "https://tools.anitya.fun/metascrub/#pro-cn",
+  CREEM_USD: "https://www.creem.io/product/prod_45IRcbPnJFDeEUaN4N9KeU",
+  EARLY_BIRD_CN: "https://tools.anitya.fun/pro.html#metascrub",
   MS_STORE_REVIEW: "ms-windows-store://review/?ProductId=9NMETASCRUB00",
   WEB_REVIEW_FALLBACK: "https://tools.anitya.fun/metascrub/#review",
   HOMEPAGE: "https://tools.anitya.fun",

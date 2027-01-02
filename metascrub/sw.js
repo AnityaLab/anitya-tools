@@ -1,5 +1,5 @@
 /* MetaScrub Pro — Offline-First Service Worker (Microsoft Store MSIX / PWA Compliant) */
-const CACHE_NAME = "metascrub-pro-v1.0.0";
+const CACHE_NAME = "metascrub-pro-v1.0.1";
 
 const APP_SHELL = [
   "./",
