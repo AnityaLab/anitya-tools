@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anityalab.github.io/anitya-tools/sitemap.xml
+Sitemap: https://tools.anitya.fun/sitemap.xml

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow">
+  <title>Privacy Policy — AnityaLab (tools.anitya.fun) &amp; TableCleaner Pro</title>
+  <meta name="description" content="Privacy Policy for AnityaLab (tools.anitya.fun) and TableCleaner Pro: 100% local browser execution, minimal MV3 permissions, zero telemetry, and Merchant of Record billing.">
+  <link rel="canonical" href="https://tools.anitya.fun/privacy.html">
+  <meta property="og:site_name" content="AnityaLab Offline Tools">
+  <meta property="og:title" content="Privacy Policy — AnityaLab &amp; TableCleaner Pro">
+  <meta property="og:description" content="100% local browser execution with zero telemetry, zero analytics, minimal MV3 permissions, and payment handling solely by Creem or on-chain USDC.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.anitya.fun/privacy.html">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span>AnityaLab Offline Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./pcb-calc.html">PCB &amp; IPC-2152</a>
+        <a href="./clinical-stat.html">Clinical Stat</a>
+        <a href="./docker-audit.html">Docker Audit</a>
+        <a href="./sarif-viewer.html">SARIF Viewer</a>
+        <a href="./pro.html">Pro Kits</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="legal-article card">
+      <div class="legal-meta">
+        <span class="tool-tag">Legal · Privacy Policy</span>
+        <span>Effective Date: January 2, 2027</span>
+      </div>
+      <h1>Privacy Policy</h1>
+      <p class="lead"><strong>AnityaLab (Zhiyang Guo)</strong> builds local-first tools designed so your sensitive data never leaves your browser. This Privacy Policy explains how <strong>TableCleaner Pro</strong> and <strong>tools.anitya.fun</strong> handle data.</p>
+
+      <h2>1. 100% Local Execution &amp; Zero Telemetry</h2>
+      <p>Both the <strong>TableCleaner Pro</strong> browser extension and all web tools hosted on <code>tools.anitya.fun</code> execute entirely inside your local browser memory:</p>
+      <ul>
+        <li><strong>No Page or Table Data Collection:</strong> Webpage DOM tables, financial figures, CSV/Markdown/XLSX exports, PCB parameters, clinical statistics, Docker Compose files, and SARIF reports are processed strictly in local browser memory and are never uploaded to any server.</li>
+        <li><strong>Zero Analytics or Tracking:</strong> Neither TableCleaner Pro nor <code>tools.anitya.fun</code> embeds Google Analytics, advertising pixels, session recorders, fingerprinting scripts, or third-party telemetry SDKs.</li>
+        <li><strong>Offline License Verification:</strong> Pro license keys (<code>TCPRO1.*</code>) are verified cryptographically offline using WebCrypto Ed25519 inside the extension. No license-check network requests are ever transmitted.</li>
+      </ul>
+
+      <h2>2. Minimal Browser Extension Permissions (Manifest V3)</h2>
+      <p>TableCleaner Pro strictly adheres to least-privilege Manifest V3 architecture and requests zero broad host permissions (no <code>&lt;all_urls&gt;</code>, no background web scraping):</p>
+      <ul>
+        <li><code>activeTab</code>: Grants temporary read access to the current tab <em>only</em> at the moment you click the extension toolbar icon.</li>
+        <li><code>scripting</code>: Injects the local table-highlighting and table-extraction script into the active tab on demand.</li>
+        <li><code>storage</code>: Saves your UI language choice and optional offline Ed25519 license key locally on your browser via <code>chrome.storage.local</code>.</li>
+      </ul>
+
+      <h2>3. Payment Processing &amp; Merchant of Record</h2>
+      <p>When you purchase a Pro license or digital toolkit, payment processing, billing details, fraud prevention, and global VAT/sales tax collection are handled solely by our Merchant of Record (<strong>Creem</strong>) or, if you choose an alternative rail, via direct on-chain USDC (Base / Solana) or Mianbaoduo (RMB).</p>
+      <ul>
+        <li>AnityaLab never receives, processes, or stores your credit card number or banking credentials.</li>
+        <li>We receive only the minimum order metadata required to fulfill your order and provide customer support (such as your email address, order ID, product SKU, and transaction timestamp).</li>
+        <li>We never sell, rent, or share customer emails with third-party marketers.</li>
+      </ul>
+
+      <h2>4. Hosting &amp; Static Infrastructure</h2>
+      <p>The static website <code>tools.anitya.fun</code> is hosted on GitHub Pages. GitHub may process standard web server access logs (such as IP address and user agent) strictly for infrastructure security and DDoS mitigation under GitHub's Privacy Statement.</p>
+
+      <h2>5. Your Rights &amp; Contact</h2>
+      <p>You may request access to or deletion of any order support emails you have sent us at any time by contacting:</p>
+      <ul>
+        <li><strong>Privacy &amp; Support Email:</strong> <a href="mailto:guoxiaoxiaoyu@gmail.com">guoxiaoxiaoyu@gmail.com</a></li>
+        <li><strong>Issue Tracker:</strong> <a href="https://github.com/AnityaLab/anitya-tools/issues" target="_blank" rel="noopener noreferrer">github.com/AnityaLab/anitya-tools/issues</a></li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2027 AnityaLab (Zhiyang Guo) · 100% Offline Engineering Tools · <a href="mailto:guoxiaoxiaoyu@gmail.com">guoxiaoxiaoyu@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:guoxiaoxiaoyu@gmail.com">Support</a>
+        <a href="https://github.com/AnityaLab/anitya-tools/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/common.js"></script>
+</body>
+</html>

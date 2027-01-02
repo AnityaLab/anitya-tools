@@ -15,7 +15,8 @@ window.AnityaCommon = (() => {
     if (urlLang === 'en' || urlLang === 'zh') return urlLang;
     const saved = localStorage.getItem(STORAGE_LANG);
     if (saved === 'en' || saved === 'zh') return saved;
-    return 'zh';
+    const browserLang = String(navigator.language || '').toLowerCase();
+    return browserLang.startsWith('zh') ? 'zh' : 'en';
   }
 
   function applyTheme(mode) {

@@ -1,39 +1,40 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="index, follow">
-  <title>AnityaLab 工程与科研离线工具箱 | PCB阻抗 · 临床统计 · Docker体检 · SARIF查看器</title>
-  <meta name="description" content="无常 / AnityaLab 打造的 100% 浏览器本地离线工程与科研计算器合集（零后端、零数据上传、永久免费）：PCB 差分阻抗与 IPC-2152 载流温升计算器、临床医学样本量与四格表卡方/Fisher/OR 计算器、Docker Compose 安全配置体检器、SARIF 2.1.0 离线查看器。">
-  <link rel="canonical" href="https://anityalab.github.io/anitya-tools/">
+  <title>AnityaLab Offline Tools &amp; TableCleaner Pro | tools.anitya.fun</title>
+  <meta name="description" content="TableCleaner Pro browser extension ($12 USD one-time offline Ed25519 license) plus 4 free 100% browser-offline engineering &amp; research calculators by AnityaLab (Zhiyang Guo).">
+  <link rel="canonical" href="https://tools.anitya.fun/">
   <meta property="og:site_name" content="AnityaLab Offline Tools">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="AnityaLab 工程与科研离线工具箱 — 零后端 · 隐私安全">
-  <meta property="og:description" content="4 款免费专业浏览器离线工具：PCB 差分阻抗/IPC-2152 温升、临床医学统计速算、Docker Compose 安全审计、SARIF 2.1.0 安全报告查看器。">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="TableCleaner Pro &amp; AnityaLab Offline Engineering Tools — tools.anitya.fun">
+  <meta property="og:description" content="1-Click HTML table cleaner &amp; exporter for Firefox and Edge (Free base + $12 USD one-time Pro offline license), plus 4 free zero-backend browser calculators.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://anityalab.github.io/anitya-tools/">
+  <meta property="og:url" content="https://tools.anitya.fun/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="AnityaLab 工程与科研离线工具箱 — 100% Browser Offline Toolkit">
-  <meta name="twitter:description" content="Free zero-backend browser offline tools: PCB impedance & IPC-2152 solver, clinical biostatistics calculator, Docker Compose security auditor, and SARIF 2.1.0 viewer.">
-  <meta name="twitter:url" content="https://anityalab.github.io/anitya-tools/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="assets/styles.css">
+  <meta name="twitter:title" content="TableCleaner Pro &amp; AnityaLab Offline Tools — tools.anitya.fun">
+  <meta name="twitter:description" content="100% offline browser extension TableCleaner Pro (Free + $12 USD one-time Ed25519 key) and 4 free zero-backend engineering calculators.">
+  <meta name="twitter:url" content="https://tools.anitya.fun/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./assets/styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "AnityaLab Free Engineering & Research Offline Toolkit",
+    "name": "AnityaLab Offline Tools & TableCleaner Pro",
     "alternateName": "AnityaLab 工程与科研离线工具箱",
-    "description": "100% offline client-side engineering and research web toolkit: PCB differential impedance & IPC-2152 solver, clinical biostatistics sample size & 2x2 calculator, Docker Compose security auditor, and SARIF 2.1.0 viewer.",
-    "url": "https://anityalab.github.io/anitya-tools/",
+    "description": "TableCleaner Pro 100% offline browser extension (Free base + $12 USD one-time Ed25519 license) plus 4 free client-side engineering and research calculators.",
+    "url": "https://tools.anitya.fun/",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires a modern HTML5 browser with JavaScript enabled; works 100% offline after load.",
     "isAccessibleForFree": true,
     "license": "https://opensource.org/licenses/MIT",
     "featureList": [
+      "TableCleaner Pro Browser Extension for Firefox & Microsoft Edge",
       "PCB Differential Impedance & IPC-2152 Current/Temp Rise Calculator",
       "Clinical Biostatistics Sample Size & 2x2 Chi-Square / Fisher / OR Calculator",
       "Docker Compose Self-Hosted Security Configuration Auditor",
@@ -41,13 +42,14 @@
     ],
     "offers": {
       "@type": "Offer",
-      "price": "0",
+      "price": "12",
       "priceCurrency": "USD"
     },
     "author": {
       "@type": "Person",
-      "name": "Zhiyang Guo (AnityaLab / 无常)",
-      "url": "https://anitya.fun"
+      "name": "Zhiyang Guo (AnityaLab)",
+      "email": "mailto:guoxiaoxiaoyu@gmail.com",
+      "url": "https://tools.anitya.fun"
     }
   }
   </script>
@@ -55,110 +57,132 @@
 <body>
   <header class="site-header">
     <div class="container nav-bar">
-      <a class="brand-link" href="index.html">
+      <a class="brand-link" href="./index.html">
         <span class="brand-mark" aria-hidden="true">AL</span>
-        <span data-zh="AnityaLab 离线工具箱" data-en="AnityaLab Offline Tools">AnityaLab 离线工具箱</span>
+        <span data-zh="AnityaLab 离线工具箱" data-en="AnityaLab Offline Tools">AnityaLab Offline Tools</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html" aria-current="page" data-zh="首页" data-en="Home">首页</a>
-        <a href="pcb-calc.html" data-zh="PCB阻抗/温升" data-en="PCB & IPC-2152">PCB阻抗/温升</a>
-        <a href="clinical-stat.html" data-zh="临床统计" data-en="Clinical Stat">临床统计</a>
-        <a href="docker-audit.html" data-zh="Docker体检" data-en="Docker Audit">Docker体检</a>
-        <a href="sarif-viewer.html" data-zh="SARIF查看器" data-en="SARIF Viewer">SARIF查看器</a>
-        <a href="pro.html" data-zh="Pro 工具包" data-en="Pro Kits">Pro 工具包</a>
+        <a href="./index.html" aria-current="page" data-zh="首页" data-en="Home">Home</a>
+        <a href="./pcb-calc.html" data-zh="PCB阻抗/温升" data-en="PCB &amp; IPC-2152">PCB &amp; IPC-2152</a>
+        <a href="./clinical-stat.html" data-zh="临床统计" data-en="Clinical Stat">Clinical Stat</a>
+        <a href="./docker-audit.html" data-zh="Docker体检" data-en="Docker Audit">Docker Audit</a>
+        <a href="./sarif-viewer.html" data-zh="SARIF查看器" data-en="SARIF Viewer">SARIF Viewer</a>
+        <a href="./pro.html" data-zh="Pro 工具包" data-en="Pro Kits">Pro Kits</a>
       </nav>
       <div class="nav-controls">
         <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Toggle color theme">☾</button>
-        <button type="button" id="lang-toggle" class="ctrl-btn" aria-label="Switch language">EN</button>
+        <button type="button" id="lang-toggle" class="ctrl-btn" aria-label="Switch language">中文</button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <span class="eyebrow" data-zh="100% 浏览器本地计算 · 零数据上传 · 永久免费" data-en="100% Browser Client-Side · Zero Uploads · Free Forever">100% 浏览器本地计算 · 零数据上传 · 永久免费</span>
-      <h1 data-zh="四合一硬核工程与科研离线计算工具箱" data-en="4-in-1 Offline Engineering & Research Web Toolkit">四合一硬核工程与科研离线计算工具箱</h1>
-      <p class="lead" data-zh="由无常 / AnityaLab 打造。专为硬件工程师、临床科研人员、私有化部署运维与安全研发设计——所有公式求解、YAML 静态体检与 SARIF 报告解析均在本地浏览器瞬间完成，敏感图纸、病历统计与配置文件绝不离开你的设备。" data-en="Built by AnityaLab (无常) for hardware engineers, clinical researchers, DevOps teams, and AppSec engineers. Every formula solver, Compose security audit, and SARIF parser executes 100% locally in your browser with zero backend servers.">由无常 / AnityaLab 打造。专为硬件工程师、临床科研人员、私有化部署运维与安全研发设计——所有公式求解、YAML 静态体检与 SARIF 报告解析均在本地浏览器瞬间完成，敏感图纸、病历统计与配置文件绝不离开你的设备。</p>
+      <span class="eyebrow" data-zh="100% 浏览器本地离线 · 零数据上传 · 零订阅制" data-en="100% Browser Client-Side · Zero Uploads · Zero Subscriptions">100% Browser Client-Side · Zero Uploads · Zero Subscriptions</span>
+      <h1 data-zh="TableCleaner Pro 与离线工程科研工具箱" data-en="TableCleaner Pro &amp; Offline Engineering Web Toolkit">TableCleaner Pro &amp; Offline Engineering Web Toolkit</h1>
+      <p class="lead" data-zh="由无常 / AnityaLab 打造。旗舰浏览器扩展 TableCleaner Pro（Firefox / Edge 官方商店免费装机，$12 USD 一次性买断离线 Pro 密钥）与 4 款免费离线工程计算器，所有数据处理 100% 在本地浏览器完成。" data-en="Built by AnityaLab (Zhiyang Guo). Clean and export complex web HTML tables locally with TableCleaner Pro for Firefox &amp; Microsoft Edge (Free base + $12 USD one-time Pro license), alongside 4 free zero-backend engineering calculators.">Built by AnityaLab (Zhiyang Guo). Clean and export complex web HTML tables locally with TableCleaner Pro for Firefox &amp; Microsoft Edge (Free base + $12 USD one-time Pro license), alongside 4 free zero-backend engineering calculators.</p>
     </section>
 
-    <section class="tool-grid" aria-label="Available tools">
-      <article class="card tool-card">
-        <span class="tool-tag" data-zh="硬件 / PCB 工程" data-en="Hardware / PCB">硬件 / PCB 工程</span>
-        <h2 data-zh="1. PCB 差分阻抗 & IPC-2152 载流温升计算器" data-en="1. PCB Differential Impedance & IPC-2152 Current Solver">1. PCB 差分阻抗 & IPC-2152 载流温升计算器</h2>
-        <p data-zh="内置完整 Hammerstad-Jensen 微带线 / 带状线单端与边沿耦合差分阻抗求解器，以及 IPC-2152 内外层载流温升与线宽/压降计算，附实时叠层截面图。" data-en="Hammerstad-Jensen microstrip & stripline single-ended/differential impedance solver plus IPC-2152 trace width, current capacity, resistance, and voltage drop calculator.">内置完整 Hammerstad-Jensen 微带线 / 带状线单端与边沿耦合差分阻抗求解器，以及 IPC-2152 内外层载流温升与线宽/压降计算，附实时叠层截面图。</p>
-        <div class="tool-card-foot">
-          <span class="badge-privacy" data-zh="● 实时求解" data-en="● Instant Solver">● 实时求解</span>
-          <a href="pcb-calc.html" data-zh="立即使用 →" data-en="Open Tool →">立即使用 →</a>
-        </div>
-      </article>
-
-      <article class="card tool-card">
-        <span class="tool-tag" data-zh="临床医学 / SCI 统计" data-en="Clinical Biostatistics">临床医学 / SCI 统计</span>
-        <h2 data-zh="2. 临床医学统计速算器（样本量 + 四格表卡方/Fisher/OR）" data-en="2. Clinical Biostatistics Calculator (Sample Size + 2×2 Table)">2. 临床医学统计速算器（样本量 + 四格表卡方/Fisher/OR）</h2>
-        <p data-zh="支持两组率 / 两组均数样本量估算（含脱落率与分配比），以及 2×2 四格表 Pearson 卡方、Yates 校正、精确双侧 Fisher 检验、OR/RR 及 95% CI 与敏感度/特异度。" data-en="Two-proportion & two-mean sample size estimation (alpha, power, dropout) plus 2×2 contingency table Pearson Chi-square, Yates correction, exact two-sided Fisher's test, OR/RR & 95% CI.">支持两组率 / 两组均数样本量估算（含脱落率与分配比），以及 2×2 四格表 Pearson 卡方、Yates 校正、精确双侧 Fisher 检验、OR/RR 及 95% CI 与敏感度/特异度。</p>
-        <div class="tool-card-foot">
-          <span class="badge-privacy" data-zh="● 精确 Fisher" data-en="● Exact Fisher">● 精确 Fisher</span>
-          <a href="clinical-stat.html" data-zh="立即使用 →" data-en="Open Tool →">立即使用 →</a>
-        </div>
-      </article>
-
-      <article class="card tool-card">
-        <span class="tool-tag" data-zh="私有化部署 / DevSecOps" data-en="Self-Hosted / DevSecOps">私有化部署 / DevSecOps</span>
-        <h2 data-zh="3. Docker Compose 私有化安全配置体检器" data-en="3. Docker Compose Security Configuration Auditor">3. Docker Compose 私有化安全配置体检器</h2>
-        <p data-zh="粘贴任意 docker-compose.yml 即刻本地扫描：检测暴露公网 0.0.0.0 的数据库/Redis 端口、弱口令与硬编码密钥、特权容器、缺少 internal 网络隔离与内存限制，并输出修复片段。" data-en="Paste any docker-compose.yml for instant local static auditing: flags 0.0.0.0 exposed DB/Redis ports, hardcoded secrets, privileged containers, missing internal network isolation, and missing memory limits.">粘贴任意 docker-compose.yml 即刻本地扫描：检测暴露公网 0.0.0.0 的数据库/Redis 端口、弱口令与硬编码密钥、特权容器、缺少 internal 网络隔离与内存限制，并输出修复片段。</p>
-        <div class="tool-card-foot">
-          <span class="badge-privacy" data-zh="● 零配置泄露" data-en="● Zero Secret Upload">● 零配置泄露</span>
-          <a href="docker-audit.html" data-zh="立即使用 →" data-en="Open Tool →">立即使用 →</a>
-        </div>
-      </article>
-
-      <article class="card tool-card">
-        <span class="tool-tag" data-zh="代码安全 / SAST" data-en="AppSec / SAST">代码安全 / SAST</span>
-        <h2 data-zh="4. SARIF 2.1.0 漏洞报告浏览器离线查看器" data-en="4. SARIF 2.1.0 Security Report Offline Viewer">4. SARIF 2.1.0 漏洞报告浏览器离线查看器</h2>
-        <p data-zh="拖拽或粘贴 Semgrep / CodeQL / Trivy 等工具导出的 .sarif 文件，秒级生成严重等级仪表盘、规则筛选、文件路径/行号/代码流追踪表，支持一键导出 BOM CSV 与 Markdown。" data-en="Drag-and-drop any .sarif report (Semgrep, CodeQL, Trivy, sarif_audit) for instant severity summary, rule filtering, file/line & code-flow inspection, and 1-click CSV/Markdown export.">拖拽或粘贴 Semgrep / CodeQL / Trivy 等工具导出的 .sarif 文件，秒级生成严重等级仪表盘、规则筛选、文件路径/行号/代码流追踪表，支持一键导出 BOM CSV 与 Markdown。</p>
-        <div class="tool-card-foot">
-          <span class="badge-privacy" data-zh="● 支持大文件离线" data-en="● Offline Parsing">● 支持大文件离线</span>
-          <a href="sarif-viewer.html" data-zh="立即使用 →" data-en="Open Tool →">立即使用 →</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="tc-spotlight" aria-labelledby="tc-spotlight-heading">
+    <section class="tc-spotlight tc-spotlight-top" aria-labelledby="tc-spotlight-heading">
       <div class="tc-spotlight-main">
         <div class="tc-spotlight-eyebrow">
-          <span class="kit-badge" data-zh="官方商店已上架 · 免费浏览器扩展" data-en="Live on Official Stores · Free Browser Extension">官方商店已上架 · 免费浏览器扩展</span>
-          <span class="badge-privacy" data-zh="● 100% 本地离线 · 零 &lt;all_urls&gt;" data-en="● 100% Offline · Zero &lt;all_urls&gt;">● 100% 本地离线 · 零 &lt;all_urls&gt;</span>
+          <span class="kit-badge" data-zh="旗舰浏览器扩展 · Firefox &amp; Edge 官方商店已上架" data-en="Flagship Extension · Live on Firefox &amp; Edge Stores">Flagship Extension · Live on Firefox &amp; Edge Stores</span>
+          <span class="badge-privacy" data-zh="● 100% 本地离线 · 仅 activeTab 最小权限" data-en="● 100% Offline · Minimal activeTab Permissions">● 100% Offline · Minimal activeTab Permissions</span>
         </div>
-        <h2 id="tc-spotlight-heading" data-zh="TableCleaner Pro — 网页表格一键清洗导出助手" data-en="TableCleaner Pro — 1-Click Web Table Cleaner &amp; Exporter">TableCleaner Pro — 网页表格一键清洗导出助手</h2>
-        <p class="tc-spotlight-lead" data-zh="告别从财报、后台系统与论文网页复制表格到 Excel 时的串行、乱码与合并单元格错位。仅在点击图标时本地扫描当前标签页，零云端上传，免费版开箱即用。" data-en="Stop fighting broken columns, merged-cell shifts, and Excel UTF-8 garbling when copying web tables. Runs 100% locally on click with activeTab-only permissions and zero cloud uploads.">告别从财报、后台系统与论文网页复制表格到 Excel 时的串行、乱码与合并单元格错位。仅在点击图标时本地扫描当前标签页，零云端上传，免费版开箱即用。</p>
-        <ul class="tc-pill-list" aria-label="TableCleaner Pro highlights">
-          <li data-zh="免费：悬停高亮定位 + 合并单元格展开" data-en="Free: Hover highlight + rowspan/colspan flatten">免费：悬停高亮定位 + 合并单元格展开</li>
-          <li data-zh="免费：货币/百分比转纯数值 + 无乱码 BOM CSV / Markdown" data-en="Free: Currency/% normalization + Excel-safe BOM CSV &amp; Markdown">免费：货币/百分比转纯数值 + 无乱码 BOM CSV / Markdown</li>
-          <li data-zh="Pro 买断：多表合并去重 + 正则列过滤/脱敏 + 原生多 Sheet .xlsx" data-en="Pro Once: Multi-table merge/dedupe + regex filter/redact + native multi-sheet .xlsx">Pro 买断：多表合并去重 + 正则列过滤/脱敏 + 原生多 Sheet .xlsx</li>
-        </ul>
+        <h2 id="tc-spotlight-heading" data-zh="TableCleaner Pro — 网页表格一键清洗导出助手" data-en="TableCleaner Pro — 1-Click Web Table Cleaner &amp; Exporter">TableCleaner Pro — 1-Click Web Table Cleaner &amp; Exporter</h2>
+        <p class="tc-spotlight-lead" data-zh="告别从财报、后台系统与论文网页复制表格到 Excel 时的串行、乱码与合并单元格错位。仅在点击图标时本地扫描当前标签页，零云端上传，免费版开箱即用。" data-en="Stop fighting broken columns, merged-cell shifts, and Excel UTF-8 garbling when copying web tables. Runs 100% locally in browser memory on click with activeTab-only permissions and zero cloud uploads.">Stop fighting broken columns, merged-cell shifts, and Excel UTF-8 garbling when copying web tables. Runs 100% locally in browser memory on click with activeTab-only permissions and zero cloud uploads.</p>
+        <div class="tc-tier-grid" aria-label="Free vs Pro comparison">
+          <div class="tc-tier-box">
+            <div class="tc-tier-head">
+              <strong data-zh="Free 免费基础版" data-en="Free Base Extension">Free Base Extension</strong>
+              <span class="tc-tier-price" data-zh="$0 永久免费" data-en="$0 Forever">$0 Forever</span>
+            </div>
+            <ul class="tc-pill-list">
+              <li data-zh="悬停高亮定位 + 合并单元格 (rowspan/colspan) 自动展开" data-en="Hover highlight + rowspan/colspan auto-flatten">Hover highlight + rowspan/colspan auto-flatten</li>
+              <li data-zh="货币/百分比转纯数值 + 无乱码 UTF-8 BOM CSV &amp; Markdown" data-en="Currency/% normalization + Excel-safe BOM CSV &amp; Markdown">Currency/% normalization + Excel-safe BOM CSV &amp; Markdown</li>
+            </ul>
+          </div>
+          <div class="tc-tier-box tc-tier-box-pro">
+            <div class="tc-tier-head">
+              <strong data-zh="Pro 离线永久授权" data-en="TableCleaner Pro License">TableCleaner Pro License</strong>
+              <span class="tc-tier-price" data-zh="$12 USD 一次性买断" data-en="$12 USD One-Time">$12 USD One-Time</span>
+            </div>
+            <ul class="tc-pill-list">
+              <li data-zh="多表批量合并去重 + 正则列过滤 / 敏感信息脱敏" data-en="Multi-table batch merge/dedupe + regex column filter &amp; PII redaction">Multi-table batch merge/dedupe + regex column filter &amp; PII redaction</li>
+              <li data-zh="纯本地生成多 Sheet 原生 .xlsx + 单人多设备永久有效" data-en="Native multi-sheet .xlsx export + single-user multi-device license">Native multi-sheet .xlsx export + single-user multi-device license</li>
+            </ul>
+          </div>
+        </div>
+        <p class="tc-delivery-note">
+          <strong data-zh="交付与保障：" data-en="Delivery &amp; Guarantee:">Delivery &amp; Guarantee:</strong>
+          <span data-zh="结账后即时交付离线 Ed25519 激活码（TCPRO1.*），无需注册账号、无任何订阅续费；提供 14 天全额退款保障，技术支持请联系 " data-en="Instant offline Ed25519 license key delivered upon checkout — zero account or subscription. Backed by a 14-day refund policy; support at ">Instant offline Ed25519 license key delivered upon checkout — zero account or subscription. Backed by a 14-day refund policy; support at </span>
+          <a href="mailto:guoxiaoxiaoyu@gmail.com">guoxiaoxiaoyu@gmail.com</a>.
+        </p>
       </div>
       <div class="tc-spotlight-actions">
         <div class="store-badge-row" aria-label="Official browser extension store downloads">
           <a class="store-badge store-badge-firefox" href="https://addons.mozilla.org/en-US/firefox/addon/tablecleaner-pro/" target="_blank" rel="noopener noreferrer" aria-label="Install TableCleaner Pro on Firefox Add-ons">
             <svg class="store-badge-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FF7139"/><path d="M17.2 8.2c-.9-2-2.9-3.4-5.2-3.4-3.2 0-5.8 2.6-5.8 5.8 0 3.7 3 6.6 6.7 6.6 2.8 0 5.1-1.7 6-4.2-.8.9-2 1.4-3.3 1.4-2.4 0-4.3-1.9-4.3-4.3 0-1.6.9-3 2.2-3.7.7.6 1.8.8 2.7.5.5-.1.9.6 1 1.3z" fill="#FFF"/></svg>
             <span class="store-badge-text">
-              <small data-zh="官方商店免费安装" data-en="GET THE ADD-ON">官方商店免费安装</small>
-              <strong>Firefox Add-ons</strong>
+              <small data-zh="官方商店免费安装" data-en="FREE ON OFFICIAL STORE">FREE ON OFFICIAL STORE</small>
+              <strong>Firefox Add-ons (AMO)</strong>
             </span>
           </a>
           <a class="store-badge store-badge-edge" href="https://microsoftedge.microsoft.com/addons/detail/biiplociipanncckflhokfbiofndlcdn" target="_blank" rel="noopener noreferrer" aria-label="Install TableCleaner Pro on Microsoft Edge Add-ons">
             <svg class="store-badge-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0078D4"/><path d="M18.6 13.8c-.4 2.5-2.6 4.4-5.3 4.4-3.1 0-5.6-2.5-5.6-5.6 0-2.4 1.5-4.5 3.7-5.3-1 .9-1.5 2.1-1.4 3.4.2 1.8 1.7 3.1 3.5 3.1 1.4 0 2.7-.7 3.5-1.8.6.5 1.2 1.1 1.6 1.8z" fill="#50E6FF"/><path d="M12.2 5.4c3.4 0 6.2 2.4 6.7 5.6-1.2-1.1-2.8-1.7-4.6-1.6-2.5.1-4.6 2-4.8 4.5-.1.9.1 1.7.5 2.4-2.1-1-3.5-3.1-3.5-5.6 0-3 2.5-5.3 5.7-5.3z" fill="#FFF"/></svg>
             <span class="store-badge-text">
-              <small data-zh="官方商店免费安装" data-en="GET IT FOR">官方商店免费安装</small>
+              <small data-zh="官方商店免费安装" data-en="FREE ON OFFICIAL STORE">FREE ON OFFICIAL STORE</small>
               <strong>Microsoft Edge Add-ons</strong>
             </span>
           </a>
         </div>
         <div class="tc-pro-links">
-          <a class="btn btn-sm btn-primary" href="https://mbd.pub/o/bread/YZaZm59xZA==" target="_blank" rel="noopener noreferrer" data-zh="获取 Pro 离线激活码 (面包多 RMB) →" data-en="Pro Offline Key (RMB · Mianbaoduo) →">获取 Pro 离线激活码 (面包多 RMB) →</a>
-          <a class="btn btn-sm" href="pro.html#product-en1" data-zh="海外 USD / 0 手续费 USDC 买断 ($12)" data-en="Global Pro License ($12 USDC / USD)">海外 USD / 0 手续费 USDC 买断 ($12)</a>
+          <a class="btn btn-sm btn-primary" href="./pro.html#product-en1" data-zh="升级 TableCleaner Pro ($12 USD 买断) →" data-en="Upgrade to TableCleaner Pro ($12 USD One-Time) →">Upgrade to TableCleaner Pro ($12 USD One-Time) →</a>
+          <a class="btn btn-sm" href="https://mbd.pub/o/bread/YZaZm59xZA==" target="_blank" rel="noopener noreferrer" data-zh="国内 RMB 快捷通道 (面包多) →" data-en="RMB Checkout (Mianbaoduo · China) →">RMB Checkout (Mianbaoduo · China) →</a>
         </div>
       </div>
+    </section>
+
+    <section class="tool-grid" aria-label="Available tools">
+      <article class="card tool-card">
+        <span class="tool-tag" data-zh="硬件 / PCB 工程" data-en="Hardware / PCB">Hardware / PCB</span>
+        <h2 data-zh="1. PCB 差分阻抗 & IPC-2152 载流温升计算器" data-en="1. PCB Differential Impedance &amp; IPC-2152 Current Solver">1. PCB Differential Impedance &amp; IPC-2152 Current Solver</h2>
+        <p data-zh="内置完整 Hammerstad-Jensen 微带线 / 带状线单端与边沿耦合差分阻抗求解器，以及 IPC-2152 内外层载流温升与线宽/压降计算，附实时叠层截面图。" data-en="Hammerstad-Jensen microstrip &amp; stripline single-ended/differential impedance solver plus IPC-2152 trace width, current capacity, resistance, and voltage drop calculator.">Hammerstad-Jensen microstrip &amp; stripline single-ended/differential impedance solver plus IPC-2152 trace width, current capacity, resistance, and voltage drop calculator.</p>
+        <div class="tool-card-foot">
+          <span class="badge-privacy" data-zh="● 实时求解" data-en="● Instant Solver">● Instant Solver</span>
+          <a href="./pcb-calc.html" data-zh="立即使用 →" data-en="Open Tool →">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card tool-card">
+        <span class="tool-tag" data-zh="临床医学 / SCI 统计" data-en="Clinical Biostatistics">Clinical Biostatistics</span>
+        <h2 data-zh="2. 临床医学统计速算器（样本量 + 四格表卡方/Fisher/OR）" data-en="2. Clinical Biostatistics Calculator (Sample Size + 2×2 Table)">2. Clinical Biostatistics Calculator (Sample Size + 2×2 Table)</h2>
+        <p data-zh="支持两组率 / 两组均数样本量估算（含脱落率与分配比），以及 2×2 四格表 Pearson 卡方、Yates 校正、精确双侧 Fisher 检验、OR/RR 及 95% CI 与敏感度/特异度。" data-en="Two-proportion &amp; two-mean sample size estimation (alpha, power, dropout) plus 2×2 contingency table Pearson Chi-square, Yates correction, exact two-sided Fisher's test, OR/RR &amp; 95% CI.">Two-proportion &amp; two-mean sample size estimation (alpha, power, dropout) plus 2×2 contingency table Pearson Chi-square, Yates correction, exact two-sided Fisher's test, OR/RR &amp; 95% CI.</p>
+        <div class="tool-card-foot">
+          <span class="badge-privacy" data-zh="● 精确 Fisher" data-en="● Exact Fisher">● Exact Fisher</span>
+          <a href="./clinical-stat.html" data-zh="立即使用 →" data-en="Open Tool →">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card tool-card">
+        <span class="tool-tag" data-zh="私有化部署 / DevSecOps" data-en="Self-Hosted / DevSecOps">Self-Hosted / DevSecOps</span>
+        <h2 data-zh="3. Docker Compose 私有化安全配置体检器" data-en="3. Docker Compose Security Configuration Auditor">3. Docker Compose Security Configuration Auditor</h2>
+        <p data-zh="粘贴任意 docker-compose.yml 即刻本地扫描：检测暴露公网 0.0.0.0 的数据库/Redis 端口、弱口令与硬编码密钥、特权容器、缺少 internal 网络隔离与内存限制，并输出修复片段。" data-en="Paste any docker-compose.yml for instant local static auditing: flags 0.0.0.0 exposed DB/Redis ports, hardcoded secrets, privileged containers, missing internal network isolation, and missing memory limits.">Paste any docker-compose.yml for instant local static auditing: flags 0.0.0.0 exposed DB/Redis ports, hardcoded secrets, privileged containers, missing internal network isolation, and missing memory limits.</p>
+        <div class="tool-card-foot">
+          <span class="badge-privacy" data-zh="● 零配置泄露" data-en="● Zero Secret Upload">● Zero Secret Upload</span>
+          <a href="./docker-audit.html" data-zh="立即使用 →" data-en="Open Tool →">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card tool-card">
+        <span class="tool-tag" data-zh="代码安全 / SAST" data-en="AppSec / SAST">AppSec / SAST</span>
+        <h2 data-zh="4. SARIF 2.1.0 漏洞报告浏览器离线查看器" data-en="4. SARIF 2.1.0 Security Report Offline Viewer">4. SARIF 2.1.0 Security Report Offline Viewer</h2>
+        <p data-zh="拖拽或粘贴 Semgrep / CodeQL / Trivy 等工具导出的 .sarif 文件，秒级生成严重等级仪表盘、规则筛选、文件路径/行号/代码流追踪表，支持一键导出 BOM CSV 与 Markdown。" data-en="Drag-and-drop any .sarif report (Semgrep, CodeQL, Trivy, sarif_audit) for instant severity summary, rule filtering, file/line &amp; code-flow inspection, and 1-click CSV/Markdown export.">Drag-and-drop any .sarif report (Semgrep, CodeQL, Trivy, sarif_audit) for instant severity summary, rule filtering, file/line &amp; code-flow inspection, and 1-click CSV/Markdown export.</p>
+        <div class="tool-card-foot">
+          <span class="badge-privacy" data-zh="● 支持大文件离线" data-en="● Offline Parsing">● Offline Parsing</span>
+          <a href="./sarif-viewer.html" data-zh="立即使用 →" data-en="Open Tool →">Open Tool →</a>
+        </div>
+      </article>
     </section>
 
     <section class="ecosystem-section" aria-labelledby="ecosystem-heading">
@@ -257,26 +281,27 @@
         <p data-zh="访问无常 / AnityaLab 官方主站、开源工具仓库与面包多小店，获取临床 SCI 科研脚本包、Dify+n8n 企业级私有化安全部署包与 TableCleaner Pro 离线浏览器扩展。" data-en="Explore AnityaLab's open-source tools on GitHub and ready-to-deploy engineering kits on Mianbaoduo, including Clinical SCI script packs, Dify+n8n Enterprise Kits, and TableCleaner Pro.">访问无常 / AnityaLab 官方主站、开源工具仓库与面包多小店，获取临床 SCI 科研脚本包、Dify+n8n 企业级私有化安全部署包与 TableCleaner Pro 离线浏览器扩展。</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="pro.html" data-zh="Pro 工具包 · 0 手续费 USDC" data-en="Pro Kits &amp; 0-Fee USDC Checkout">Pro 工具包 · 0 手续费 USDC</a>
-        <a class="btn" href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多小店 (RMB)" data-en="Mianbaoduo (RMB)">面包多小店 (RMB)</a>
+        <a class="btn btn-primary" href="./pro.html" data-zh="Pro 工具包 · $12 USD 买断" data-en="Pro Kits &amp; TableCleaner Pro ($12)">Pro Kits &amp; TableCleaner Pro ($12)</a>
+        <a class="btn" href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多小店 (RMB)" data-en="Mianbaoduo (RMB)">Mianbaoduo (RMB)</a>
         <a class="btn" href="https://github.com/AnityaLab" target="_blank" rel="noopener noreferrer">GitHub · AnityaLab</a>
-        <a class="btn" href="https://anitya.fun" target="_blank" rel="noopener noreferrer" data-zh="主站 anitya.fun" data-en="anitya.fun">主站 anitya.fun</a>
+        <a class="btn" href="https://anitya.fun" target="_blank" rel="noopener noreferrer" data-zh="主站 anitya.fun" data-en="anitya.fun">anitya.fun</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div data-zh="© 2026 无常 / AnityaLab · 所有工具 100% 本地浏览器离线运行" data-en="© 2026 AnityaLab (无常) · 100% Offline Client-Side Execution">© 2026 无常 / AnityaLab · 所有工具 100% 本地浏览器离线运行</div>
+      <div>© 2027 AnityaLab (Zhiyang Guo) · 100% Offline Engineering Tools · <a href="mailto:guoxiaoxiaoyu@gmail.com">guoxiaoxiaoyu@gmail.com</a></div>
       <div class="footer-links">
-        <a href="https://anitya.fun" target="_blank" rel="noopener noreferrer">anitya.fun</a>
-        <a href="https://mbd.pub/o/anityalab" target="_blank" rel="noopener noreferrer" data-zh="面包多小店" data-en="Store">面包多小店</a>
-        <a href="https://github.com/AnityaLab" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="pro.html" data-zh="Pro 工具包与 0 手续费 USDC" data-en="Pro Kits &amp; 0-Fee USDC Checkout">Pro 工具包与 0 手续费 USDC</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:guoxiaoxiaoyu@gmail.com">Support</a>
+        <a href="https://github.com/AnityaLab/anitya-tools/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
       </div>
     </div>
   </footer>
 
-  <script src="assets/common.js"></script>
+  <script src="./assets/common.js"></script>
 </body>
 </html>

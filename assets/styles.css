@@ -1009,3 +1009,119 @@ pre.code-block {
   text-align: center;
   justify-content: center;
 }
+
+.tc-spotlight-top {
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+}
+
+.tc-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .tc-tier-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tc-tier-box {
+  padding: 0.8rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tc-tier-box-pro {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+}
+
+.tc-tier-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.86rem;
+}
+
+.tc-tier-price {
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.tc-delivery-note {
+  margin: 0.85rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.tc-delivery-note strong {
+  color: var(--text);
+}
+
+/* Compliance / Legal Pages */
+.legal-article {
+  max-width: 820px;
+  margin: 1.75rem auto 2.5rem;
+  padding: 1.75rem 2rem;
+}
+
+@media (max-width: 640px) {
+  .legal-article {
+    padding: 1.25rem 1.15rem;
+  }
+}
+
+.legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.legal-article h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.7rem;
+}
+
+.legal-article h2 {
+  margin: 1.5rem 0 0.55rem;
+  font-size: 1.12rem;
+  color: var(--text);
+}
+
+.legal-article p,
+.legal-article li {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.legal-article strong {
+  color: var(--text);
+}
+
+.legal-article ul,
+.legal-article ol {
+  padding-left: 1.25rem;
+  margin: 0.45rem 0 0.75rem;
+}
+
+.legal-article li + li {
+  margin-top: 0.35rem;
+}
