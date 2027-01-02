@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="MaskSnap Pro Live DOM PII Redactor and Clean Screenshot Studio">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1130" cy="120" r="240" fill="#10b981" opacity="0.11"/>
+  <circle cx="150" cy="640" r="220" fill="#38bdf8" opacity="0.09"/>
+  <rect x="64" y="56" width="380" height="42" rx="21" fill="#0f172a" stroke="#10b981" stroke-opacity="0.55"/>
+  <text x="90" y="83" fill="#6ee7b7" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700">ANITYALAB · PRODUCT #3 · 100% OFFLINE</text>
+  <text x="64" y="168" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="56" font-weight="800">MaskSnap Pro</text>
+  <text x="64" y="220" fill="#d1fae5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="28" font-weight="600">Live DOM PII Redactor &amp; Clean Screenshot Studio</text>
+  <text x="64" y="264" fill="#94a3b8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20">Emails · API Keys · JWTs · Credit Cards · Revenue Balances — Blur, Solid, Mosaic &amp; Fake Demo Data</text>
+  <rect x="64" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="88" y="344" width="110" height="28" rx="14" fill="#0284c7" fill-opacity="0.25"/>
+  <text x="104" y="363" fill="#38bdf8" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">FREE BASE</text>
+  <text x="88" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">1-Click Auto Redact</text>
+  <text x="88" y="442" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="17">• Emails, phones, keys, cards, IPs</text>
+  <text x="88" y="474" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="17">• Click-to-blur DOM element picker</text>
+  <text x="88" y="506" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="17">• Clean watermark-free PNG capture</text>
+  <rect x="462" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <rect x="486" y="344" width="136" height="28" rx="14" fill="#10b981" fill-opacity="0.22"/>
+  <text x="502" y="363" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">PRO · $12 ONCE</text>
+  <text x="486" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Fake Demo &amp; Studio</text>
+  <text x="486" y="442" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="17">• Reversible Fake Demo Data mode</text>
+  <text x="486" y="474" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="17">• Drag-box blur &amp; framed studio PNG</text>
+  <text x="486" y="506" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="17">• Redacted PDF &amp; custom regex rules</text>
+  <rect x="860" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="884" y="344" width="166" height="28" rx="14" fill="#38bdf8" fill-opacity="0.22"/>
+  <text x="900" y="363" fill="#7dd3fc" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">COMPLIANCE READY</text>
+  <text x="884" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Per-Site Rulebook</text>
+  <text x="884" y="442" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="17">• Currency, SSN, ID, IBAN, UUID</text>
+  <text x="884" y="474" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="17">• JSON/TXT redaction audit receipt</text>
+  <text x="884" y="506" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="17">• Ed25519 offline key (MSPRO1)</text>
+  <rect x="64" y="596" width="1152" height="64" rx="14" fill="#0f172a" stroke="#334155"/>
+  <rect x="64" y="596" width="8" height="64" rx="4" fill="url(#accent)"/>
+  <text x="96" y="635" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="600">Zero &lt;all_urls&gt; · Zero Cloud Upload · Instant Offline Key Delivery · tools.anitya.fun</text>
+</svg>
