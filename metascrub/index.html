@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="100% offline EXIF & metadata scrubber, destructive pixel redactor, smart batch file renamer, and local PII cleaner for Windows 10/11.">
+  <title>MetaScrub Pro — Offline Privacy Scrubber &amp; Batch Renamer</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="44x44" href="./icons/icon-44.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#workspace-main" class="skip-link visually-hidden">Skip to workspace</a>
+
+  <header class="app-header">
+    <div class="brand-cluster">
+      <img src="./icons/icon-44.png" alt="MetaScrub Pro logo" width="32" height="32" class="brand-icon">
+      <div class="brand-text">
+        <h1>MetaScrub Pro</h1>
+        <span class="brand-sub">100% Offline Windows Privacy Utility · Zero Uploads</span>
+      </div>
+    </div>
+
+    <div class="header-status">
+      <span class="pill pill-offline" id="offline-indicator">Offline Engine Ready</span>
+      <button type="button" class="pill pill-plan" id="btn-open-pro-modal" aria-label="Manage Pro plan and license">
+        <span id="plan-badge-text">Free · 3 Pro Trials Left</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Workspace tools">
+      <ul class="nav-list" role="tablist" aria-orientation="vertical">
+        <li>
+          <button type="button" class="nav-tab is-active" role="tab" id="tab-scrub" aria-selected="true" aria-controls="panel-scrub" data-tab="scrub">
+            <span class="nav-icon" aria-hidden="true">&#128737;</span>
+            <span class="nav-label">
+              <strong>EXIF &amp; Metadata Scrubber</strong>
+              <small>JPEG · PNG · WebP Lossless</small>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-tab" role="tab" id="tab-redact" aria-selected="false" aria-controls="panel-redact" data-tab="redact">
+            <span class="nav-icon" aria-hidden="true">&#9635;</span>
+            <span class="nav-label">
+              <strong>Pixel Privacy Redactor</strong>
+              <small>Solid · Mosaic · Blur</small>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-tab" role="tab" id="tab-rename" aria-selected="false" aria-controls="panel-rename" data-tab="rename">
+            <span class="nav-icon" aria-hidden="true">&#9998;</span>
+            <span class="nav-label">
+              <strong>Smart Batch Renamer</strong>
+              <small>Regex · EXIF Tokens · .ps1</small>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-tab" role="tab" id="tab-text" aria-selected="false" aria-controls="panel-text" data-tab="text">
+            <span class="nav-icon" aria-hidden="true">&#128196;</span>
+            <span class="nav-label">
+              <strong>Text &amp; CSV PII Scrubber</strong>
+              <small>Secrets · Cards · CSV/JSON</small>
+            </span>
+          </button>
+        </li>
+      </ul>
+
+      <aside class="sidebar-card" aria-label="Privacy guarantee">
+        <h2>Local-Only Guarantee</h2>
+        <p>Every byte is parsed and scrubbed inside your local device memory. Zero telemetry, zero cloud servers, zero watermarks.</p>
+        <div class="sidebar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-load-demo">Load Sample Files</button>
+        </div>
+      </aside>
+    </nav>
+
+    <main id="workspace-main" class="workspace" tabindex="-1">
+      <div id="live-status" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <!-- PANEL 1: EXIF & METADATA SCRUBBER -->
+      <section id="panel-scrub" class="tab-panel" role="tabpanel" aria-labelledby="tab-scrub">
+        <div class="panel-head">
+          <div>
+            <h2>EXIF &amp; Binary Metadata Scrubber</h2>
+            <p class="panel-desc">Inspect hidden GPS coordinates, camera serials, timestamps, and PNG prompt chunks — strip losslessly without re-compressing pixels.</p>
+          </div>
+          <div class="panel-controls">
+            <button type="button" class="btn btn-ghost" id="btn-scrub-clear">Clear Queue</button>
+            <button type="button" class="btn btn-primary" id="btn-scrub-run">Scrub Selected Files</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="scrub-dropzone">
+          <input type="file" id="scrub-file-input" class="visually-hidden" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+          <p class="drop-title">Drop JPEG, PNG, or WebP images here</p>
+          <p class="drop-sub">Free Core: up to 5 files/batch watermark-free · Pro: Unlimited batch + ZIP / Direct Folder + Format Convert &amp; SHA-256 Audit Receipt</p>
+          <div class="drop-actions">
+            <label for="scrub-file-input" class="btn btn-secondary">Browse Files</label>
+            <button type="button" class="btn btn-ghost" id="btn-scrub-demo-inline">Try Built-In Test Photos</button>
+          </div>
+        </div>
+
+        <div class="options-bar">
+          <label class="check-field">
+            <input type="checkbox" id="opt-preserve-icc" checked>
+            <span>Preserve ICC color profile</span>
+          </label>
+
+          <div class="field-inline">
+            <label for="opt-output-mode">Mode:</label>
+            <select id="opt-output-mode">
+              <option value="lossless">Lossless Binary Strip (Free)</option>
+              <option value="convert-webp">Convert to WebP + Scrub (Pro)</option>
+              <option value="convert-jpeg">Convert to JPEG + Scrub (Pro)</option>
+              <option value="convert-png">Convert to PNG + Scrub (Pro)</option>
+            </select>
+          </div>
+
+          <div class="field-inline">
+            <label for="opt-max-edge">Max Edge (Pro):</label>
+            <select id="opt-max-edge">
+              <option value="0">Original Size</option>
+              <option value="2560">2560 px</option>
+              <option value="1920">1920 px</option>
+              <option value="1280">1280 px</option>
+            </select>
+          </div>
+
+          <div class="pro-export-group">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-zip">Export Clean .ZIP <span class="tag-pro">PRO</span></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-folder">Save to Local Folder <span class="tag-pro">PRO</span></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-audit">Audit Certificate <span class="tag-pro">PRO</span></button>
+          </div>
+        </div>
+
+        <div class="metrics-row" aria-label="Queue summary">
+          <div class="metric-card"><span>Files Queued</span><strong id="m-files">0</strong></div>
+          <div class="metric-card"><span>GPS / High Risks</span><strong id="m-risks" class="text-danger">0</strong></div>
+          <div class="metric-card"><span>Hidden Metadata</span><strong id="m-bytes">0 B</strong></div>
+          <div class="metric-card"><span>Scrubbed Clean</span><strong id="m-cleaned" class="text-ok">0</strong></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="visually-hidden">Queued images and detected metadata findings</caption>
+            <thead>
+              <tr>
+                <th scope="col">File &amp; Format</th>
+                <th scope="col">Privacy Risk</th>
+                <th scope="col">Detected Metadata Findings</th>
+                <th scope="col">Status &amp; Action</th>
+              </tr>
+            </thead>
+            <tbody id="scrub-table-body">
+              <tr class="empty-row"><td colspan="4">Drop photos above or click <strong>Load Sample Files</strong> to inspect hidden GPS, EXIF, and PNG metadata locally.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 2: PIXEL PRIVACY REDACTOR -->
+      <section id="panel-redact" class="tab-panel" role="tabpanel" aria-labelledby="tab-redact" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>True Pixel Privacy Redactor</h2>
+            <p class="panel-desc">Draw boxes directly over names, balances, license plates, or API keys. Redactions burn permanently into raw pixels with zero EXIF leakage.</p>
+          </div>
+          <div class="panel-controls">
+            <label for="redact-file-input" class="btn btn-secondary">Open Image</label>
+            <input type="file" id="redact-file-input" class="visually-hidden" accept="image/png,image/jpeg,image/webp">
+            <button type="button" class="btn btn-ghost" id="btn-redact-undo">Undo Box</button>
+            <button type="button" class="btn btn-ghost" id="btn-redact-clear">Clear Boxes</button>
+            <button type="button" class="btn btn-primary" id="btn-redact-export">Export Clean PNG</button>
+          </div>
+        </div>
+
+        <div class="options-bar">
+          <div class="field-inline">
+            <label for="redact-style">Redaction Brush:</label>
+            <select id="redact-style">
+              <option value="solid">Solid Black Bar</option>
+              <option value="mosaic">Mosaic Pixelate</option>
+              <option value="blur">Double-Pass Blur</option>
+              <option value="censored">Censored Stamp</option>
+            </select>
+          </div>
+          <span class="hint-text" id="redact-box-count">0 redaction regions · Click and drag on the canvas to redact</span>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="redact-canvas" width="900" height="480" aria-label="Interactive pixel redaction canvas"></canvas>
+        </div>
+      </section>
+
+      <!-- PANEL 3: SMART BATCH FILE RENAMER -->
+      <section id="panel-rename" class="tab-panel" role="tabpanel" aria-labelledby="tab-rename" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Smart Batch File Renamer</h2>
+            <p class="panel-desc">Rename photo shoots and document folders with live collision checks, EXIF tokens, regex rules, and reversible Windows PowerShell scripts.</p>
+          </div>
+          <div class="panel-controls">
+            <label for="rename-file-input" class="btn btn-secondary">Add Files</label>
+            <input type="file" id="rename-file-input" class="visually-hidden" multiple>
+            <button type="button" class="btn btn-ghost" id="btn-rename-ps1">Download .ps1 Script (Free)</button>
+            <button type="button" class="btn btn-primary" id="btn-rename-zip">Export Renamed .ZIP <span class="tag-pro">PRO</span></button>
+          </div>
+        </div>
+
+        <div class="rename-grid">
+          <div class="field-stack">
+            <label for="rn-template">Filename Template</label>
+            <input type="text" id="rn-template" value="{exif_date}_{seq:03}_{orig}" aria-describedby="rn-template-hint">
+            <small id="rn-template-hint">Tokens: <code>{orig}</code> <code>{seq:03}</code> <code>{date}</code> · Pro: <code>{exif_date}</code> <code>{camera}</code></small>
+          </div>
+          <div class="field-stack">
+            <label for="rn-find">Find (Text or Regex)</label>
+            <input type="text" id="rn-find" placeholder="e.g. IMG_|Screenshot ">
+            <label class="check-field check-sm"><input type="checkbox" id="rn-regex"> Use Regex (Pro)</label>
+          </div>
+          <div class="field-stack">
+            <label for="rn-replace">Replace With</label>
+            <input type="text" id="rn-replace" placeholder="e.g. release_">
+            <label class="check-field check-sm"><input type="checkbox" id="rn-dedupe" checked> Auto-dedupe collisions</label>
+          </div>
+          <div class="field-stack">
+            <label for="rn-case">Case Transform</label>
+            <select id="rn-case">
+              <option value="keep">Keep Original</option>
+              <option value="kebab">kebab-case</option>
+              <option value="snake">snake_case</option>
+              <option value="lower">lowercase</option>
+              <option value="upper">UPPERCASE</option>
+              <option value="title">Title Case</option>
+            </select>
+            <label class="check-field check-sm"><input type="checkbox" id="rn-lower-ext" checked> Lowercase extension</label>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="visually-hidden">Live batch rename preview table</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Original Filename</th>
+                <th scope="col">New Filename</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="rename-table-body">
+              <tr class="empty-row"><td colspan="4">Add files above or click <strong>Load Sample Files</strong> to preview batch renaming rules.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 4: TEXT & CSV PII SCRUBBER -->
+      <section id="panel-text" class="tab-panel" role="tabpanel" aria-labelledby="tab-text" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Local Text, CSV, JSON &amp; Log PII Scrubber</h2>
+            <p class="panel-desc">Sanitize emails, phones, IPv4 addresses, SSNs, Luhn-verified cards, CN IDs, and API tokens/JWTs before sharing logs or spreadsheets.</p>
+          </div>
+          <div class="panel-controls">
+            <label for="text-file-input" class="btn btn-secondary">Load File</label>
+            <input type="file" id="text-file-input" class="visually-hidden" accept=".txt,.csv,.json,.md,.log,.env">
+            <button type="button" class="btn btn-primary" id="btn-text-scrub">Scrub PII</button>
+            <button type="button" class="btn btn-ghost" id="btn-text-csv-json">CSV → JSON</button>
+            <button type="button" class="btn btn-ghost" id="btn-text-csv-md">CSV → Markdown</button>
+          </div>
+        </div>
+
+        <div class="options-bar">
+          <div class="field-inline">
+            <label for="text-mode">Mask Style:</label>
+            <select id="text-mode">
+              <option value="tag">[REDACTED_TYPE] Tags</option>
+              <option value="mask">Partial Mask (j***@domain)</option>
+              <option value="token">Deterministic Token ([EMAIL_7A3F])</option>
+            </select>
+          </div>
+          <span class="hint-text" id="text-scrub-summary">Ready · 0 items redacted</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-text-copy">Copy Output</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-text-download">Download Cleaned</button>
+        </div>
+
+        <div class="split-editor">
+          <div class="editor-col">
+            <label for="text-input">Source Text / CSV / Log</label>
+            <textarea id="text-input" rows="13" spellcheck="false" placeholder="Paste logs, CSV rows, JSON payloads, or load a local file..."></textarea>
+          </div>
+          <div class="editor-col">
+            <label for="text-output">Scrubbed Output (Zero Uploads)</label>
+            <textarea id="text-output" rows="13" spellcheck="false" readonly placeholder="Cleaned output appears here..."></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <div class="footer-brand">
+      <span>MetaScrub Pro v1.0.0 · <strong>AnityaLab</strong> · 100% Offline Local Engine</span>
+      <a href="https://tools.anitya.fun" target="_blank" rel="noopener noreferrer">tools.anitya.fun</a>
+    </div>
+
+    <!-- Non-intrusive inline soft review banner: visible ONLY when successful_action_count >= 3 && !review_dismissed -->
+    <div class="review-inline" id="soft-review-bar" hidden>
+      <span>Finding MetaScrub Pro useful? Leave a quick rating &#9733;</span>
+      <a href="https://tools.anitya.fun/metascrub/#review" target="_blank" rel="noopener noreferrer" class="review-link" id="btn-rate-now">Rate App</a>
+      <button type="button" class="review-dismiss" id="btn-dismiss-review">Already rated / Dismiss</button>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog (Modern Web Guidance: closedby="any" + no redundant role/aria-modal) -->
+  <dialog id="pro-dialog" closedby="any" aria-labelledby="pro-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h1 id="pro-dialog-title">Unlock MetaScrub Pro — One-Time License</h1>
+        <form method="dialog">
+          <button type="submit" class="btn-icon-close" aria-label="Close Pro license dialog">&times;</button>
+        </form>
+      </div>
+
+      <p class="dialog-lead" id="pro-dialog-context">
+        Pay once, own forever — 100% offline Ed25519 verification with zero subscriptions and zero cloud accounts.
+      </p>
+
+      <div class="pro-feature-grid">
+        <ul>
+          <li>Unlimited Batch EXIF/PNG/WebP Scrubbing &amp; Clean <code>.zip</code> Export</li>
+          <li>Direct Local Folder Save via Windows File System Access API</li>
+          <li>Bulk Format Conversion (WebP/JPEG/PNG) &amp; Max-Edge Resizer</li>
+          <li>SHA-256 Privacy Audit Certificate (JSON + Printable Compliance Report)</li>
+          <li>Unlimited Smart Batch Renamer with <code>{exif_date}</code>, <code>{camera}</code> &amp; Regex</li>
+        </ul>
+      </div>
+
+      <div class="pricing-cta-row">
+        <a href="https://tools.anitya.fun/metascrub/#pro-usd" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Get Lifetime Key — $12 USD (Creem)
+        </a>
+        <a href="https://tools.anitya.fun/metascrub/#pro-cn" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Early-Bird — &yen;9.9 One-Time
+        </a>
+      </div>
+
+      <form id="license-form" class="license-form">
+        <label for="license-input">Activate Offline License Key (<code>MSPRO2.&hellip;</code>)</label>
+        <div class="license-input-row">
+          <input type="text" id="license-input" placeholder="MSPRO2.eyJwcm9kIjoibWV0YXNjcnViLXBybyIs..." autocomplete="off" spellcheck="false" autofocus>
+          <button type="submit" class="btn btn-primary">Activate</button>
+        </div>
+        <p id="license-feedback" class="license-feedback" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="dialog-foot">
+        <span id="dialog-trial-note">3 free local Pro trials available before unlock.</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-deactivate-license" hidden>Remove License</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

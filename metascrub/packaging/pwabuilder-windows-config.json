@@ -1,0 +1,24 @@
+{
+  "packageId": "AnityaLab.MetaScrubPro",
+  "name": "MetaScrub Pro",
+  "url": "https://tools.anitya.fun/metascrub/",
+  "manifestUrl": "https://tools.anitya.fun/metascrub/manifest.webmanifest",
+  "version": "1.0.0.0",
+  "classicPackage": {
+    "generate": false,
+    "version": "1.0.0.0"
+  },
+  "allowSigning": true,
+  "publisher": {
+    "displayName": "AnityaLab",
+    "commonName": "CN=REPLACE_WITH_PARTNER_CENTER_PUBLISHER_ID"
+  },
+  "generateModernPackage": true,
+  "edgeHtml": false,
+  "resourceLanguage": "en-US",
+  "images": {
+    "baseImage": "https://tools.anitya.fun/metascrub/icons/icon-512.png",
+    "backgroundColor": "#0b1220",
+    "padding": 0.0
+  }
+}

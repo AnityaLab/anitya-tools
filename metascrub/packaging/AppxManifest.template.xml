@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap10 rescap">
+
+  <!-- Replace Name and Publisher with your exact Partner Center reserved identity before Store upload -->
+  <Identity
+    Name="AnityaLab.MetaScrubPro"
+    Publisher="CN=REPLACE_WITH_PARTNER_CENTER_PUBLISHER_ID"
+    Version="1.0.0.0"
+    ProcessorArchitecture="neutral" />
+
+  <Properties>
+    <DisplayName>MetaScrub Pro</DisplayName>
+    <PublisherDisplayName>AnityaLab</PublisherDisplayName>
+    <Logo>icons\icon-50.png</Logo>
+    <Description>100% offline EXIF and metadata scrubber, destructive pixel redactor, smart batch file renamer, and local PII cleaner for Windows 10/11.</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application
+      Id="MetaScrubPro"
+      StartPage="https://tools.anitya.fun/metascrub/index.html"
+      uap10:HostId="PWA">
+      <uap:VisualElements
+        DisplayName="MetaScrub Pro"
+        Description="100% offline EXIF scrubber, pixel redactor, and smart batch file renamer"
+        BackgroundColor="#0b1220"
+        Square150x150Logo="icons\icon-150.png"
+        Square44x44Logo="icons\icon-44.png">
+        <uap:DefaultTile
+          ShortName="MetaScrub"
+          Square71x71Logo="icons\icon-71.png"
+          Wide310x150Logo="icons\icon-310x150.png"
+          Square310x310Logo="icons\icon-310.png" />
+        <uap:SplashScreen Image="icons\icon-310x150.png" BackgroundColor="#0b1220" />
+      </uap:VisualElements>
+      <uap:ApplicationContentUriRules>
+        <uap:Rule Match="https://tools.anitya.fun/metascrub/*" Type="include" WindowsRuntimeAccess="none" />
+      </uap:ApplicationContentUriRules>
+      <Extensions>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="metascrub-images">
+            <uap:SupportedFileTypes>
+              <uap:FileType>.jpg</uap:FileType>
+              <uap:FileType>.jpeg</uap:FileType>
+              <uap:FileType>.png</uap:FileType>
+              <uap:FileType>.webp</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+  </Capabilities>
+</Package>
