@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="CleanTable and Schema Pro - Responsive Mobile-Card Tables and JSON-LD Schema Toolkit">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1140" cy="110" r="240" fill="#38bdf8" opacity="0.10"/>
+  <circle cx="140" cy="650" r="220" fill="#22c55e" opacity="0.10"/>
+  <rect x="64" y="56" width="540" height="42" rx="21" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.55"/>
+  <text x="90" y="83" fill="#e2e8f0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="700">ANITYALAB · WORDPRESS 6.4+ / PHP 8.0+ · ZERO JQUERY</text>
+  <text x="64" y="168" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="54" font-weight="800">CleanTable &amp; Schema Pro</text>
+  <text x="64" y="220" fill="#cbd5e1" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="27" font-weight="600">Responsive Mobile-Card Tables &amp; JSON-LD Schema Toolkit</text>
+  <text x="64" y="264" fill="#94a3b8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20">WordPress PCP 0 Errors / 0 Warnings · Native Libsodium Ed25519 (WPPRO1)</text>
+  <rect x="64" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="88" y="344" width="126" height="28" rx="14" fill="#38bdf8" fill-opacity="0.22"/>
+  <text x="104" y="363" fill="#38bdf8" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">FREE CORE</text>
+  <text x="88" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Fast Zero-jQuery Tables</text>
+  <text x="88" y="442" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• CSV/TSV/Markdown/HTML importer</text>
+  <text x="88" y="474" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Mobile card stack &amp; instant sort</text>
+  <text x="88" y="506" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Shortcode + native Gutenberg block</text>
+  <rect x="462" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="486" y="344" width="146" height="28" rx="14" fill="#10b981" fill-opacity="0.22"/>
+  <text x="502" y="363" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">PRO · $12 ONCE</text>
+  <text x="486" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">JSON-LD &amp; Hygiene</text>
+  <text x="486" y="442" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Dataset/FAQ/Product/HowTo Schema</text>
+  <text x="486" y="474" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• 1-click dirty Excel/Word cleaner</text>
+  <text x="486" y="506" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Bulk JSON backup &amp; llms.txt export</text>
+  <rect x="860" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+  <rect x="884" y="344" width="150" height="28" rx="14" fill="#22c55e" fill-opacity="0.22"/>
+  <text x="900" y="363" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">PCP VERIFIED</text>
+  <text x="884" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Zero Subscriptions</text>
+  <text x="884" y="442" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Replaces $158/yr WP table suites</text>
+  <text x="884" y="474" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• PHP 8.2/8.3 + WP PCP 100% green</text>
+  <text x="884" y="506" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Offline Ed25519 key (WPPRO1)</text>
+  <rect x="64" y="596" width="1152" height="64" rx="14" fill="#1e293b" stroke="#334155"/>
+  <rect x="64" y="596" width="8" height="64" rx="4" fill="url(#accent)"/>
+  <text x="96" y="635" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="600">3 Free Local Pro Trials · Zero Cloud Upload · $12 One-Time Offline Key · tools.anitya.fun</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="MetaScrub Pro - Lossless EXIF/GPS Scrubber, Redactor and Batch Renamer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1140" cy="110" r="240" fill="#06b6d4" opacity="0.10"/>
+  <circle cx="140" cy="650" r="220" fill="#10b981" opacity="0.10"/>
+  <rect x="64" y="56" width="540" height="42" rx="21" fill="#1e293b" stroke="#06b6d4" stroke-opacity="0.55"/>
+  <text x="90" y="83" fill="#e2e8f0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="700">ANITYALAB · WINDOWS 10/11 &amp; OFFLINE PWA · ZERO UPLOADS</text>
+  <text x="64" y="168" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="54" font-weight="800">MetaScrub Pro</text>
+  <text x="64" y="220" fill="#cbd5e1" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="27" font-weight="600">Lossless EXIF/GPS Scrubber, Redactor &amp; Batch Renamer</text>
+  <text x="64" y="264" fill="#94a3b8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20">Live Offline Web App at tools.anitya.fun/metascrub/ · Ed25519 Key (MSPRO2)</text>
+  <rect x="64" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="88" y="344" width="126" height="28" rx="14" fill="#06b6d4" fill-opacity="0.22"/>
+  <text x="104" y="363" fill="#06b6d4" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">FREE CORE</text>
+  <text x="88" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Lossless Strip &amp; Redact</text>
+  <text x="88" y="442" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Binary JPEG/PNG/WebP EXIF strip</text>
+  <text x="88" y="474" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Pixel-destructive blur/mosaic</text>
+  <text x="88" y="506" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Local text &amp; CSV PII scrubber</text>
+  <rect x="462" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+  <rect x="486" y="344" width="146" height="28" rx="14" fill="#10b981" fill-opacity="0.22"/>
+  <text x="502" y="363" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">PRO · $12 ONCE</text>
+  <text x="486" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Batch &amp; Audit Pro</text>
+  <text x="486" y="442" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Unlimited batch clean .zip export</text>
+  <text x="486" y="474" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Direct folder save &amp; format convert</text>
+  <text x="486" y="506" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• SHA-256 privacy audit certificate</text>
+  <rect x="860" y="316" width="356" height="236" rx="18" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <rect x="884" y="344" width="150" height="28" rx="14" fill="#10b981" fill-opacity="0.22"/>
+  <text x="900" y="363" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">READY NOW</text>
+  <text x="884" y="406" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700">Installable PWA</text>
+  <text x="884" y="442" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Works 100% offline in browser</text>
+  <text x="884" y="474" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• EXIF-token &amp; regex batch renamer</text>
+  <text x="884" y="506" fill="#cbd5e1" font-family="system-ui,-apple-system,sans-serif" font-size="16">• Offline Ed25519 key (MSPRO2)</text>
+  <rect x="64" y="596" width="1152" height="64" rx="14" fill="#1e293b" stroke="#334155"/>
+  <rect x="64" y="596" width="8" height="64" rx="4" fill="url(#accent)"/>
+  <text x="96" y="635" fill="#e2e8f0" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="600">3 Free Local Pro Trials · Zero Cloud Upload · $12 One-Time Offline Key · tools.anitya.fun</text>
+</svg>
